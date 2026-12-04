@@ -1,0 +1,38 @@
+{
+  "fp32_factorized_output": {
+    "relative_l2": 4.0026848182606045e-06,
+    "max_abs": 9.521842002868652e-06
+  },
+  "fp32_factorized_q": {
+    "relative_l2": 5.911514563194942e-06,
+    "max_abs": 1.5191733837127686e-05
+  },
+  "fp32_factorized_k": {
+    "relative_l2": 6.205551471794024e-06,
+    "max_abs": 3.2067298889160156e-05
+  },
+  "fp32_factorized_v": {
+    "relative_l2": 3.991103767475579e-06,
+    "max_abs": 8.091330528259277e-06
+  },
+  "fp32_factorized_alpha": {
+    "relative_l2": 4.163755875197239e-06,
+    "max_abs": 2.86102294921875e-05
+  },
+  "fp32_factorized_bias": {
+    "relative_l2": 3.9756209844199475e-06,
+    "max_abs": 1.0192394256591797e-05
+  },
+  "fp32_factorized_direction": {
+    "relative_l2": 7.842996637918986e-06,
+    "max_abs": 1.3485550880432129e-06
+  },
+  "fp32_factorized_tau": {
+    "relative_l2": 0.00030614022398367524,
+    "max_abs": 2.7725473046302795e-06
+  },
+  "fp32_factorized_threshold": {
+    "relative_l2": 1.9199900634703226e-05,
+    "max_abs": 1.5914440155029297e-05
+  }
+}

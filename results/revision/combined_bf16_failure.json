@@ -1,0 +1,172 @@
+{
+  "factorTrue_thresholdFalse_output": {
+    "relative_l2": 0.002917995909228921,
+    "max_abs": 0.0009980201721191406,
+    "max_abs_over_peak": 0.00532861743476907
+  },
+  "factorTrue_thresholdFalse_input": {
+    "relative_l2": 0.006928220856934786,
+    "max_abs": 0.0008748453110456467,
+    "max_abs_over_peak": 0.00777934427978138
+  },
+  "factorTrue_thresholdFalse_qkv.weight": {
+    "relative_l2": 0.0061061265878379345,
+    "max_abs": 0.039653778076171875,
+    "max_abs_over_peak": 0.006764023819840112
+  },
+  "factorTrue_thresholdFalse_qkv.bias": {
+    "relative_l2": 0.0026193943340331316,
+    "max_abs": 0.1745014190673828,
+    "max_abs_over_peak": 0.0028077253340060408
+  },
+  "factorTrue_thresholdFalse_output.weight": {
+    "relative_l2": 0.0038737815339118242,
+    "max_abs": 0.06603431701660156,
+    "max_abs_over_peak": 0.00523469845598244
+  },
+  "factorTrue_thresholdFalse_output.bias": {
+    "relative_l2": 0.0016003052005544305,
+    "max_abs": 0.12385749816894531,
+    "max_abs_over_peak": 0.0012367765075505133
+  },
+  "factorTrue_thresholdFalse_compressor.direction": {
+    "relative_l2": 0.04657280445098877,
+    "max_abs": 0.002495618537068367,
+    "max_abs_over_peak": 0.050785731348266645
+  },
+  "factorTrue_thresholdFalse_compressor.raw_tau": {
+    "relative_l2": 0.011704814620316029,
+    "max_abs": 0.0006813090294599533,
+    "max_abs_over_peak": 0.011059435740347096
+  },
+  "factorTrue_thresholdFalse_calibrate.weight": {
+    "relative_l2": 0.011818526312708855,
+    "max_abs": 0.08676290512084961,
+    "max_abs_over_peak": 0.008743605138013498
+  },
+  "factorTrue_thresholdFalse_calibrate.bias": {
+    "relative_l2": 0.016696108505129814,
+    "max_abs": 0.05934286117553711,
+    "max_abs_over_peak": 0.017715717195367558
+  },
+  "factorFalse_thresholdTrue_output": {
+    "relative_l2": 0.0028619321528822184,
+    "max_abs": 0.0009945929050445557,
+    "max_abs_over_peak": 0.005308639324143866
+  },
+  "factorFalse_thresholdTrue_input": {
+    "relative_l2": 0.006138746161013842,
+    "max_abs": 0.0009336173534393311,
+    "max_abs_over_peak": 0.008283132032363099
+  },
+  "factorFalse_thresholdTrue_qkv.weight": {
+    "relative_l2": 0.005203349981456995,
+    "max_abs": 0.02810811996459961,
+    "max_abs_over_peak": 0.004779316497824023
+  },
+  "factorFalse_thresholdTrue_qkv.bias": {
+    "relative_l2": 0.0027131640817970037,
+    "max_abs": 0.16504907608032227,
+    "max_abs_over_peak": 0.002655637270697879
+  },
+  "factorFalse_thresholdTrue_output.weight": {
+    "relative_l2": 0.0036325291730463505,
+    "max_abs": 0.06055641174316406,
+    "max_abs_over_peak": 0.004792824214201155
+  },
+  "factorFalse_thresholdTrue_output.bias": {
+    "relative_l2": 0.0016003052005544305,
+    "max_abs": 0.12385749816894531,
+    "max_abs_over_peak": 0.0012367765075505133
+  },
+  "factorFalse_thresholdTrue_compressor.direction": {
+    "relative_l2": 0.02218180149793625,
+    "max_abs": 0.0007414803840219975,
+    "max_abs_over_peak": 0.017316254350712754
+  },
+  "factorFalse_thresholdTrue_compressor.raw_tau": {
+    "relative_l2": 0.02387601137161255,
+    "max_abs": 0.0018857289105653763,
+    "max_abs_over_peak": 0.025191573236072552
+  },
+  "factorFalse_thresholdTrue_compressor.raw_threshold": {
+    "relative_l2": 0.1069481149315834,
+    "max_abs": 0.008125141263008118,
+    "max_abs_over_peak": 0.08404946946247363
+  },
+  "factorFalse_thresholdTrue_calibrate.weight": {
+    "relative_l2": 0.010909042321145535,
+    "max_abs": 0.06585192680358887,
+    "max_abs_over_peak": 0.006651140443879096
+  },
+  "factorFalse_thresholdTrue_calibrate.bias": {
+    "relative_l2": 0.014997945167124271,
+    "max_abs": 0.04407668113708496,
+    "max_abs_over_peak": 0.013152076077451344
+  },
+  "factorFalse_threshold_vjp8": {
+    "relative_l2": 0.061899006366729736,
+    "max_abs": 0.019640594720840454,
+    "max_abs_over_peak": 0.06062117591500282
+  },
+  "factorTrue_thresholdTrue_output": {
+    "relative_l2": 0.0030082545708864927,
+    "max_abs": 0.0010270923376083374,
+    "max_abs_over_peak": 0.005482105035436794
+  },
+  "factorTrue_thresholdTrue_input": {
+    "relative_l2": 0.007072799373418093,
+    "max_abs": 0.0011059551034122705,
+    "max_abs_over_peak": 0.009812127109337106
+  },
+  "factorTrue_thresholdTrue_qkv.weight": {
+    "relative_l2": 0.006217524409294128,
+    "max_abs": 0.03720211982727051,
+    "max_abs_over_peak": 0.00632559933814246
+  },
+  "factorTrue_thresholdTrue_qkv.bias": {
+    "relative_l2": 0.002625775057822466,
+    "max_abs": 0.19686460494995117,
+    "max_abs_over_peak": 0.003167548674624993
+  },
+  "factorTrue_thresholdTrue_output.weight": {
+    "relative_l2": 0.003921328112483025,
+    "max_abs": 0.054062843322753906,
+    "max_abs_over_peak": 0.004278881411679885
+  },
+  "factorTrue_thresholdTrue_output.bias": {
+    "relative_l2": 0.0016003052005544305,
+    "max_abs": 0.12385749816894531,
+    "max_abs_over_peak": 0.0012367765075505133
+  },
+  "factorTrue_thresholdTrue_compressor.direction": {
+    "relative_l2": 0.05595502629876137,
+    "max_abs": 0.0017216550186276436,
+    "max_abs_over_peak": 0.040206884563857764
+  },
+  "factorTrue_thresholdTrue_compressor.raw_tau": {
+    "relative_l2": 0.032919976860284805,
+    "max_abs": 0.0022588875144720078,
+    "max_abs_over_peak": 0.03017662291437762
+  },
+  "factorTrue_thresholdTrue_compressor.raw_threshold": {
+    "relative_l2": 0.30679401755332947,
+    "max_abs": 0.032047852873802185,
+    "max_abs_over_peak": 0.331514855466925
+  },
+  "factorTrue_thresholdTrue_calibrate.weight": {
+    "relative_l2": 0.010334671474993229,
+    "max_abs": 0.07272541522979736,
+    "max_abs_over_peak": 0.007345372778165155
+  },
+  "factorTrue_thresholdTrue_calibrate.bias": {
+    "relative_l2": 0.009427940472960472,
+    "max_abs": 0.028049945831298828,
+    "max_abs_over_peak": 0.008369845733036283
+  },
+  "factorTrue_threshold_vjp8": {
+    "relative_l2": 0.12887559831142426,
+    "max_abs": 0.03337739035487175,
+    "max_abs_over_peak": 0.10302013158798218
+  }
+}

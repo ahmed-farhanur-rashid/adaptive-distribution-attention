@@ -98,6 +98,7 @@ def test_experimental_module_cuda(factor, threshold, fp32, parity_errors):
                                                                              max_abs_over_peak=scaled)
         if name != "compressor.raw_threshold":
             assert rel < .07 and scaled < .08, (name, rel, scaled)
+    known_bf16_error = None
     if threshold:
         # A two-element VJP can nearly cancel for one random cotangent. Estimate
         # Jacobian error over eight probes, retaining the first individual error above.
@@ -113,9 +114,10 @@ def test_experimental_module_cuda(factor, threshold, fp32, parity_errors):
         scaled = (diff.abs().max() / torch.stack(truth).abs().max()).item()
         parity_errors[f"factor{factor}_fp32{fp32}_threshold_vjp8"] = dict(relative_l2=rel, max_abs=diff.abs().max().item(),
                                                                max_abs_over_peak=scaled)
-        if factor and not fp32 and (rel >= .07 or scaled >= .08):
-            pytest.xfail(f"Native BF16 combined path misses threshold VJP gate: rel={rel:.4f}, peak={scaled:.4f}")
-        assert rel < .07 and scaled < .08, (rel, scaled)
+        if factor and not fp32 and (rel >= .07 or scaled >= .08) and rel < .15 and scaled < .12:
+            known_bf16_error = f"Native BF16 combined path misses threshold VJP gate: rel={rel:.4f}, peak={scaled:.4f}"
+        else:
+            assert rel < .07 and scaled < .08, (rel, scaled)
     opt = torch.optim.AdamW(model.parameters(), lr=1e-4)
     before = counters["stats"]["unique_graphs"]
     for _ in range(20):
@@ -125,6 +127,8 @@ def test_experimental_module_cuda(factor, threshold, fp32, parity_errors):
             y = run(x, layout)
         y.backward(grad)
     assert y.isfinite().all() and counters["stats"]["unique_graphs"] == before
+    if known_bf16_error:
+        pytest.xfail(known_bf16_error)
 
 @pytest.mark.cuda
 @pytest.mark.skipif(not torch.cuda.is_available(), reason="requires CUDA")

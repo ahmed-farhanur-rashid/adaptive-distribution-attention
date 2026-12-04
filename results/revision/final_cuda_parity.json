@@ -1,0 +1,518 @@
+{
+  "19_out": {
+    "relative_l2": 0.003093839157372713,
+    "max_abs": 0.00415349006652832,
+    "max_abs_over_peak": 0.003598753729335338
+  },
+  "19_q": {
+    "relative_l2": 0.003970441874116659,
+    "max_abs": 0.011479616165161133,
+    "max_abs_over_peak": 0.004666662531358879
+  },
+  "19_k": {
+    "relative_l2": 0.004115008749067783,
+    "max_abs": 0.013511300086975098,
+    "max_abs_over_peak": 0.006828454341124133
+  },
+  "19_v": {
+    "relative_l2": 0.003598717739805579,
+    "max_abs": 0.00585252046585083,
+    "max_abs_over_peak": 0.0055101995005471536
+  },
+  "19_direction": {
+    "relative_l2": 0.012089906260371208,
+    "max_abs": 0.0018998757004737854,
+    "max_abs_over_peak": 0.014391649358858588
+  },
+  "19_tau": {
+    "relative_l2": 0.019435683265328407,
+    "max_abs": 0.0022370219230651855,
+    "max_abs_over_peak": 0.014406501446705473
+  },
+  "19_alpha": {
+    "relative_l2": 0.0033663990907371044,
+    "max_abs": 0.002727428451180458,
+    "max_abs_over_peak": 0.002952912075622582
+  },
+  "19_bias": {
+    "relative_l2": 0.0033059592824429274,
+    "max_abs": 0.0036717653274536133,
+    "max_abs_over_peak": 0.0028507835420353823
+  },
+  "37_out": {
+    "relative_l2": 0.003030091989785433,
+    "max_abs": 0.0036590099334716797,
+    "max_abs_over_peak": 0.003481255897033583
+  },
+  "37_q": {
+    "relative_l2": 0.0039810058660805225,
+    "max_abs": 0.0059264302253723145,
+    "max_abs_over_peak": 0.004814731920410224
+  },
+  "37_k": {
+    "relative_l2": 0.003985140006989241,
+    "max_abs": 0.005449175834655762,
+    "max_abs_over_peak": 0.0050432528633431945
+  },
+  "37_v": {
+    "relative_l2": 0.0033776217605918646,
+    "max_abs": 0.007364988327026367,
+    "max_abs_over_peak": 0.004577576292567748
+  },
+  "37_direction": {
+    "relative_l2": 0.012642686255276203,
+    "max_abs": 0.0020816773176193237,
+    "max_abs_over_peak": 0.01636381675345877
+  },
+  "37_tau": {
+    "relative_l2": 0.005746444687247276,
+    "max_abs": 0.0010714679956436157,
+    "max_abs_over_peak": 0.00581487031476559
+  },
+  "37_alpha": {
+    "relative_l2": 0.0032094235066324472,
+    "max_abs": 0.006952881813049316,
+    "max_abs_over_peak": 0.003740103554537988
+  },
+  "37_bias": {
+    "relative_l2": 0.003191661788150668,
+    "max_abs": 0.00572359561920166,
+    "max_abs_over_peak": 0.0032681124375525607
+  },
+  "ada_soft2_out": {
+    "relative_l2": 0.0029734636191278696,
+    "max_abs": 0.0009547322988510132,
+    "max_abs_over_peak": 0.005046680475046929
+  },
+  "ada_soft2_qkv.weight": {
+    "relative_l2": 0.005279990844428539,
+    "max_abs": 0.021901607513427734,
+    "max_abs_over_peak": 0.004455250970763791
+  },
+  "ada_soft2_qkv.bias": {
+    "relative_l2": 0.00298098661005497,
+    "max_abs": 0.11632919311523438,
+    "max_abs_over_peak": 0.0035002177951554783
+  },
+  "ada_soft2_output.weight": {
+    "relative_l2": 0.0039636618457734585,
+    "max_abs": 0.03999805450439453,
+    "max_abs_over_peak": 0.004008826089055181
+  },
+  "ada_soft2_output.bias": {
+    "relative_l2": 0.0016388044459745288,
+    "max_abs": 0.1191720962524414,
+    "max_abs_over_peak": 0.0017568151962173665
+  },
+  "ada_soft2_compressor.direction": {
+    "relative_l2": 0.028605524450540543,
+    "max_abs": 0.0010301228612661362,
+    "max_abs_over_peak": 0.034854743279796915
+  },
+  "ada_soft2_compressor.raw_tau": {
+    "relative_l2": 0.03246660158038139,
+    "max_abs": 0.0009089800878427923,
+    "max_abs_over_peak": 0.0322456145089251
+  },
+  "ada_soft2_calibrate.weight": {
+    "relative_l2": 0.005815246142446995,
+    "max_abs": 0.06328964233398438,
+    "max_abs_over_peak": 0.006018033242823434
+  },
+  "ada_soft2_calibrate.bias": {
+    "relative_l2": 0.012194588780403137,
+    "max_abs": 0.04763936996459961,
+    "max_abs_over_peak": 0.011937258627978162
+  },
+  "ada_mean1_out": {
+    "relative_l2": 0.0029826448298990726,
+    "max_abs": 0.0009454488754272461,
+    "max_abs_over_peak": 0.0049959499639642465
+  },
+  "ada_mean1_qkv.weight": {
+    "relative_l2": 0.005276623647660017,
+    "max_abs": 0.021361827850341797,
+    "max_abs_over_peak": 0.004349457592084587
+  },
+  "ada_mean1_qkv.bias": {
+    "relative_l2": 0.0031165422406047583,
+    "max_abs": 0.12604141235351562,
+    "max_abs_over_peak": 0.0037924473813851565
+  },
+  "ada_mean1_output.weight": {
+    "relative_l2": 0.003970576915889978,
+    "max_abs": 0.03990316390991211,
+    "max_abs_over_peak": 0.004003600815120745
+  },
+  "ada_mean1_output.bias": {
+    "relative_l2": 0.0016388044459745288,
+    "max_abs": 0.1191720962524414,
+    "max_abs_over_peak": 0.0017568151962173665
+  },
+  "ada_mean1_calibrate.weight": {
+    "relative_l2": 0.005290425848215818,
+    "max_abs": 0.06352567672729492,
+    "max_abs_over_peak": 0.006038844096439827
+  },
+  "ada_mean1_calibrate.bias": {
+    "relative_l2": 0.009046424180269241,
+    "max_abs": 0.03566098213195801,
+    "max_abs_over_peak": 0.0088477499411128
+  },
+  "swa_mean1_out": {
+    "relative_l2": 0.003298696130514145,
+    "max_abs": 0.001200556755065918,
+    "max_abs_over_peak": 0.004795733697017345
+  },
+  "swa_mean1_qkv.weight": {
+    "relative_l2": 0.005045663565397263,
+    "max_abs": 0.03281211853027344,
+    "max_abs_over_peak": 0.004394529254286473
+  },
+  "swa_mean1_qkv.bias": {
+    "relative_l2": 0.0029711986426264048,
+    "max_abs": 0.12076687812805176,
+    "max_abs_over_peak": 0.0036337424514905105
+  },
+  "swa_mean1_output.weight": {
+    "relative_l2": 0.004185795318335295,
+    "max_abs": 0.04097557067871094,
+    "max_abs_over_peak": 0.0038873836729885736
+  },
+  "swa_mean1_output.bias": {
+    "relative_l2": 0.0016388044459745288,
+    "max_abs": 0.1191720962524414,
+    "max_abs_over_peak": 0.0017568151962173665
+  },
+  "block_local_mean1_out": {
+    "relative_l2": 0.0031731536146253347,
+    "max_abs": 0.0010322481393814087,
+    "max_abs_over_peak": 0.00447915131679212
+  },
+  "block_local_mean1_qkv.weight": {
+    "relative_l2": 0.005101982969790697,
+    "max_abs": 0.024071216583251953,
+    "max_abs_over_peak": 0.004439890890611453
+  },
+  "block_local_mean1_qkv.bias": {
+    "relative_l2": 0.002976714400574565,
+    "max_abs": 0.11733341217041016,
+    "max_abs_over_peak": 0.003530433644789014
+  },
+  "block_local_mean1_output.weight": {
+    "relative_l2": 0.004085946828126907,
+    "max_abs": 0.042423248291015625,
+    "max_abs_over_peak": 0.004260310283213329
+  },
+  "block_local_mean1_output.bias": {
+    "relative_l2": 0.0016388044459745288,
+    "max_abs": 0.1191720962524414,
+    "max_abs_over_peak": 0.0017568151962173665
+  },
+  "full_mean1_out": {
+    "relative_l2": 0.003025289159268141,
+    "max_abs": 0.0009322166442871094,
+    "max_abs_over_peak": 0.004778489951345868
+  },
+  "full_mean1_qkv.weight": {
+    "relative_l2": 0.005168824456632137,
+    "max_abs": 0.022202014923095703,
+    "max_abs_over_peak": 0.0042523911651895195
+  },
+  "full_mean1_qkv.bias": {
+    "relative_l2": 0.0029854343738406897,
+    "max_abs": 0.12261819839477539,
+    "max_abs_over_peak": 0.0036894466408243227
+  },
+  "full_mean1_output.weight": {
+    "relative_l2": 0.003988932352513075,
+    "max_abs": 0.041213035583496094,
+    "max_abs_over_peak": 0.004150868186042268
+  },
+  "full_mean1_output.bias": {
+    "relative_l2": 0.0016388044459745288,
+    "max_abs": 0.1191720962524414,
+    "max_abs_over_peak": 0.0017568151962173665
+  },
+  "inference_mean1_False": {
+    "relative_l2": 0.002733754925429821,
+    "max_abs": 0.0005062296986579895,
+    "max_abs_over_peak": 0.004797248894786436
+  },
+  "inference_soft2_False": {
+    "relative_l2": 0.0027262296061962843,
+    "max_abs": 0.0005083233118057251,
+    "max_abs_over_peak": 0.004812569648095393
+  },
+  "inference_soft2_True": {
+    "relative_l2": 0.0027337251231074333,
+    "max_abs": 0.0005041360855102539,
+    "max_abs_over_peak": 0.004764079359828948
+  },
+  "factorTrue_thresholdFalse_fp32False_output": {
+    "relative_l2": 0.002917995909228921,
+    "max_abs": 0.0009980201721191406,
+    "max_abs_over_peak": 0.00532861743476907
+  },
+  "factorTrue_thresholdFalse_fp32False_input": {
+    "relative_l2": 0.006928220856934786,
+    "max_abs": 0.0008748453110456467,
+    "max_abs_over_peak": 0.00777934427978138
+  },
+  "factorTrue_thresholdFalse_fp32False_qkv.weight": {
+    "relative_l2": 0.0061061265878379345,
+    "max_abs": 0.039653778076171875,
+    "max_abs_over_peak": 0.006764023819840112
+  },
+  "factorTrue_thresholdFalse_fp32False_qkv.bias": {
+    "relative_l2": 0.0026193943340331316,
+    "max_abs": 0.1745014190673828,
+    "max_abs_over_peak": 0.0028077253340060408
+  },
+  "factorTrue_thresholdFalse_fp32False_output.weight": {
+    "relative_l2": 0.0038737815339118242,
+    "max_abs": 0.06603431701660156,
+    "max_abs_over_peak": 0.00523469845598244
+  },
+  "factorTrue_thresholdFalse_fp32False_output.bias": {
+    "relative_l2": 0.0016003052005544305,
+    "max_abs": 0.12385749816894531,
+    "max_abs_over_peak": 0.0012367765075505133
+  },
+  "factorTrue_thresholdFalse_fp32False_compressor.direction": {
+    "relative_l2": 0.04657280445098877,
+    "max_abs": 0.002495618537068367,
+    "max_abs_over_peak": 0.050785731348266645
+  },
+  "factorTrue_thresholdFalse_fp32False_compressor.raw_tau": {
+    "relative_l2": 0.011704814620316029,
+    "max_abs": 0.0006813090294599533,
+    "max_abs_over_peak": 0.011059435740347096
+  },
+  "factorTrue_thresholdFalse_fp32False_calibrate.weight": {
+    "relative_l2": 0.011818526312708855,
+    "max_abs": 0.08676290512084961,
+    "max_abs_over_peak": 0.008743605138013498
+  },
+  "factorTrue_thresholdFalse_fp32False_calibrate.bias": {
+    "relative_l2": 0.016696108505129814,
+    "max_abs": 0.05934286117553711,
+    "max_abs_over_peak": 0.017715717195367558
+  },
+  "factorFalse_thresholdTrue_fp32False_output": {
+    "relative_l2": 0.0028619321528822184,
+    "max_abs": 0.0009945929050445557,
+    "max_abs_over_peak": 0.005308639324143866
+  },
+  "factorFalse_thresholdTrue_fp32False_input": {
+    "relative_l2": 0.00613874476402998,
+    "max_abs": 0.0009336173534393311,
+    "max_abs_over_peak": 0.008283132032363099
+  },
+  "factorFalse_thresholdTrue_fp32False_qkv.weight": {
+    "relative_l2": 0.005203337408602238,
+    "max_abs": 0.02810811996459961,
+    "max_abs_over_peak": 0.004779316497824023
+  },
+  "factorFalse_thresholdTrue_fp32False_qkv.bias": {
+    "relative_l2": 0.0027131643146276474,
+    "max_abs": 0.16504907608032227,
+    "max_abs_over_peak": 0.002655637270697879
+  },
+  "factorFalse_thresholdTrue_fp32False_output.weight": {
+    "relative_l2": 0.0036325291730463505,
+    "max_abs": 0.06055641174316406,
+    "max_abs_over_peak": 0.004792824214201155
+  },
+  "factorFalse_thresholdTrue_fp32False_output.bias": {
+    "relative_l2": 0.0016003052005544305,
+    "max_abs": 0.12385749816894531,
+    "max_abs_over_peak": 0.0012367765075505133
+  },
+  "factorFalse_thresholdTrue_fp32False_compressor.direction": {
+    "relative_l2": 0.02218182198703289,
+    "max_abs": 0.0007414817810058594,
+    "max_abs_over_peak": 0.017316286975349086
+  },
+  "factorFalse_thresholdTrue_fp32False_compressor.raw_tau": {
+    "relative_l2": 0.023876963183283806,
+    "max_abs": 0.001885814592242241,
+    "max_abs_over_peak": 0.02519271786307892
+  },
+  "factorFalse_thresholdTrue_fp32False_compressor.raw_threshold": {
+    "relative_l2": 0.10693816840648651,
+    "max_abs": 0.00812336802482605,
+    "max_abs_over_peak": 0.08403112643019775
+  },
+  "factorFalse_thresholdTrue_fp32False_calibrate.weight": {
+    "relative_l2": 0.010909042321145535,
+    "max_abs": 0.06585192680358887,
+    "max_abs_over_peak": 0.006651140443879096
+  },
+  "factorFalse_thresholdTrue_fp32False_calibrate.bias": {
+    "relative_l2": 0.014997945167124271,
+    "max_abs": 0.04407668113708496,
+    "max_abs_over_peak": 0.013152076077451344
+  },
+  "factorFalse_fp32False_threshold_vjp8": {
+    "relative_l2": 0.06189911067485809,
+    "max_abs": 0.019641131162643433,
+    "max_abs_over_peak": 0.06062283366918564
+  },
+  "factorTrue_thresholdTrue_fp32False_output": {
+    "relative_l2": 0.0030082545708864927,
+    "max_abs": 0.0010270923376083374,
+    "max_abs_over_peak": 0.005482105035436794
+  },
+  "factorTrue_thresholdTrue_fp32False_input": {
+    "relative_l2": 0.007072799373418093,
+    "max_abs": 0.0011059551034122705,
+    "max_abs_over_peak": 0.009812127109337106
+  },
+  "factorTrue_thresholdTrue_fp32False_qkv.weight": {
+    "relative_l2": 0.006217524409294128,
+    "max_abs": 0.03720211982727051,
+    "max_abs_over_peak": 0.00632559933814246
+  },
+  "factorTrue_thresholdTrue_fp32False_qkv.bias": {
+    "relative_l2": 0.002625775057822466,
+    "max_abs": 0.19686460494995117,
+    "max_abs_over_peak": 0.003167548674624993
+  },
+  "factorTrue_thresholdTrue_fp32False_output.weight": {
+    "relative_l2": 0.003921328112483025,
+    "max_abs": 0.054062843322753906,
+    "max_abs_over_peak": 0.004278881411679885
+  },
+  "factorTrue_thresholdTrue_fp32False_output.bias": {
+    "relative_l2": 0.0016003052005544305,
+    "max_abs": 0.12385749816894531,
+    "max_abs_over_peak": 0.0012367765075505133
+  },
+  "factorTrue_thresholdTrue_fp32False_compressor.direction": {
+    "relative_l2": 0.05595502629876137,
+    "max_abs": 0.0017216550186276436,
+    "max_abs_over_peak": 0.040206884563857764
+  },
+  "factorTrue_thresholdTrue_fp32False_compressor.raw_tau": {
+    "relative_l2": 0.032919976860284805,
+    "max_abs": 0.0022588875144720078,
+    "max_abs_over_peak": 0.03017662291437762
+  },
+  "factorTrue_thresholdTrue_fp32False_compressor.raw_threshold": {
+    "relative_l2": 0.30679401755332947,
+    "max_abs": 0.032047852873802185,
+    "max_abs_over_peak": 0.331514855466925
+  },
+  "factorTrue_thresholdTrue_fp32False_calibrate.weight": {
+    "relative_l2": 0.010334671474993229,
+    "max_abs": 0.07272541522979736,
+    "max_abs_over_peak": 0.007345372778165155
+  },
+  "factorTrue_thresholdTrue_fp32False_calibrate.bias": {
+    "relative_l2": 0.009427940472960472,
+    "max_abs": 0.028049945831298828,
+    "max_abs_over_peak": 0.008369845733036283
+  },
+  "factorTrue_fp32False_threshold_vjp8": {
+    "relative_l2": 0.12887559831142426,
+    "max_abs": 0.03337739035487175,
+    "max_abs_over_peak": 0.10302013158798218
+  },
+  "factorTrue_thresholdTrue_fp32True_output": {
+    "relative_l2": 0.002827415941283107,
+    "max_abs": 0.0009945929050445557,
+    "max_abs_over_peak": 0.005308639324143866
+  },
+  "factorTrue_thresholdTrue_fp32True_input": {
+    "relative_l2": 0.004791594576090574,
+    "max_abs": 0.0006484389305114746,
+    "max_abs_over_peak": 0.005753004972073812
+  },
+  "factorTrue_thresholdTrue_fp32True_qkv.weight": {
+    "relative_l2": 0.004673691466450691,
+    "max_abs": 0.027710914611816406,
+    "max_abs_over_peak": 0.004711778359450783
+  },
+  "factorTrue_thresholdTrue_fp32True_qkv.bias": {
+    "relative_l2": 0.002605786547064781,
+    "max_abs": 0.17934608459472656,
+    "max_abs_over_peak": 0.002885675932967395
+  },
+  "factorTrue_thresholdTrue_fp32True_output.weight": {
+    "relative_l2": 0.0035473075695335865,
+    "max_abs": 0.052692413330078125,
+    "max_abs_over_peak": 0.004170416760890772
+  },
+  "factorTrue_thresholdTrue_fp32True_output.bias": {
+    "relative_l2": 0.0016003052005544305,
+    "max_abs": 0.12385749816894531,
+    "max_abs_over_peak": 0.0012367765075505133
+  },
+  "factorTrue_thresholdTrue_fp32True_compressor.direction": {
+    "relative_l2": 0.0069814519956707954,
+    "max_abs": 0.0002227146178483963,
+    "max_abs_over_peak": 0.005201193522295807
+  },
+  "factorTrue_thresholdTrue_fp32True_compressor.raw_tau": {
+    "relative_l2": 0.0002727721002884209,
+    "max_abs": 1.592189073562622e-05,
+    "max_abs_over_peak": 0.00021270155761838355
+  },
+  "factorTrue_thresholdTrue_fp32True_compressor.raw_threshold": {
+    "relative_l2": 0.0034625320695340633,
+    "max_abs": 0.00034377723932266235,
+    "max_abs_over_peak": 0.0035561590430301334
+  },
+  "factorTrue_thresholdTrue_fp32True_calibrate.weight": {
+    "relative_l2": 0.006616783328354359,
+    "max_abs": 0.047800302505493164,
+    "max_abs_over_peak": 0.0048279001185826224
+  },
+  "factorTrue_thresholdTrue_fp32True_calibrate.bias": {
+    "relative_l2": 0.0031074443832039833,
+    "max_abs": 0.011006832122802734,
+    "max_abs_over_peak": 0.003284337425510863
+  },
+  "factorTrue_fp32True_threshold_vjp8": {
+    "relative_l2": 0.004538321867585182,
+    "max_abs": 0.001420341432094574,
+    "max_abs_over_peak": 0.004383918829262257
+  },
+  "fp32_factorized_output": {
+    "relative_l2": 4.0026848182606045e-06,
+    "max_abs": 9.521842002868652e-06
+  },
+  "fp32_factorized_q": {
+    "relative_l2": 5.911514563194942e-06,
+    "max_abs": 1.5191733837127686e-05
+  },
+  "fp32_factorized_k": {
+    "relative_l2": 6.205551471794024e-06,
+    "max_abs": 3.2067298889160156e-05
+  },
+  "fp32_factorized_v": {
+    "relative_l2": 3.991103767475579e-06,
+    "max_abs": 8.091330528259277e-06
+  },
+  "fp32_factorized_alpha": {
+    "relative_l2": 4.163755875197239e-06,
+    "max_abs": 2.86102294921875e-05
+  },
+  "fp32_factorized_bias": {
+    "relative_l2": 3.9756209844199475e-06,
+    "max_abs": 1.0192394256591797e-05
+  },
+  "fp32_factorized_direction": {
+    "relative_l2": 7.842996637918986e-06,
+    "max_abs": 1.3485550880432129e-06
+  },
+  "fp32_factorized_tau": {
+    "relative_l2": 0.00030614022398367524,
+    "max_abs": 2.7725473046302795e-06
+  },
+  "fp32_factorized_threshold": {
+    "relative_l2": 1.9199900634703226e-05,
+    "max_abs": 1.5914440155029297e-05
+  }
+}

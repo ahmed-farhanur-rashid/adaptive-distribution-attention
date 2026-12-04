@@ -66,3 +66,11 @@ The plot option uses matplotlib. The matrix covers seven variants per scope and 
 The harness accepts `--lengths 512 1024 2048 4096`, `--batches 1 2 4`, `--heads 6` or `12`, `--tile 64` or `128`, and partial padding via `--padding`. Use the larger sweep as a separate GPU job. Results append to JSONL. Each round reports median/p90 CUDA-event latency, synchronized wall throughput of valid tokens and peak allocated/reserved bytes. `backward` includes forward and backward. `step` adds fused AdamW, and `step_rebuild` also rebuilds layout metadata and masks. Warm-up and first-call times are reported separately. Compiler caches can persist between processes.
 
 The stack benchmark defaults to three pre-norm layers, six heads, width 384, and SwiGLU width 1024. Its synthetic per-token binary objective includes a readout and loss. It excludes token embeddings, corruption generation and data loading. Attention timings include QKV/output projections and use a linear readout for backward. The reference plan and measured findings are in [the implementation plan](docs/IMPLEMENTATION_PLAN.md) and [the milestone report](results/MILESTONE.md).
+
+## Experimental score and pooling options
+
+`ADAConfig(factorized_scores=True)` selects the alternative compiled ADA score path. After RoPE it appends three Q/K features for the log slot mass and both regional offsets. At D=64, the kernel uses 128 Q/K features, 64 value features and scale 1/8. The dense oracle continues to evaluate the additive formula. The optional signed distance table is supported on the original score path.
+
+`ADAConfig(adaptive_threshold=True)` adds one parameter per soft2 head. Its effective threshold is `4*tanh(raw_threshold)` in projected-key units, applied after the optional standardization and before multiplication by temperature. Zero initialization reproduces the original split. The two flags can be enabled independently. When combining them, the native BF16 path missed the threshold-gradient check. Use `factorized_fp32=True` with factorization for the validated higher-precision core. The benchmark report quantifies its cost.
+
+Measurements and reproduction commands for these options are in the [revised milestone report](results/revision/MILESTONE.md).
