@@ -1,0 +1,79 @@
+"""Static-shape accelerated path for PyTorch 2.12. Prepare masks outside forward."""
+import torch
+from torch.nn import functional as F
+from torch.nn.attention import SDPBackend, sdpa_kernel
+from torch.nn.attention.flex_attention import create_block_mask, flex_attention
+
+from .reference import prepare_qkv, regional_terms
+
+
+_create_mask = torch.compile(create_block_mask, dynamic=False, fullgraph=True)
+
+
+def prepare_mask(layout, kind):
+    """Cache on a single layout snapshot (including exact padding and document IDs)."""
+    if kind in layout.masks or (kind == "full" and layout.unrestricted):
+        return
+    if kind not in ("full", "swa", "block_local", "ada"):
+        raise ValueError("invalid attention kind")
+    c = layout.config
+    valid, docs = layout.valid, layout.docs
+    counts, block_docs = layout.counts, layout.block_docs
+    bsz, n = valid.shape
+    blocks = counts.size(1)
+    def mask(b, h, qi, ki):
+        # Clamp for partial physical tiles and for both branches of torch.where.
+        q = qi.clamp_max(n - 1)
+        raw = ki.clamp_max(n - 1)
+        qb = q // c.block_size
+        visible = valid[b, raw] & (docs[b, q] == docs[b, raw])
+        if kind in ("ada", "block_local"):
+            visible = visible & ((qb - raw // c.block_size).abs() <= c.radius)
+        elif kind == "swa":
+            delta = raw - q
+            visible = visible & (delta >= -(c.window // 2)) & (delta < c.window - c.window // 2)
+        if kind == "ada":
+            sb = ((ki - n) // c.slots).clamp(0, blocks - 1)
+            far = (counts[b, sb] > 0) & (docs[b, q] == block_docs[b, sb]) & ((qb - sb).abs() > c.radius)
+            visible = torch.where(ki < n, visible, far)
+        return torch.where(valid[b, q], visible, ki == 0)
+    kv_len = n + (blocks * c.slots if kind == "ada" else 0)
+    layout.masks[kind] = _create_mask(mask, bsz, None, n, kv_len, device=valid.device, BLOCK_SIZE=c.tile_size)
+
+
+def flex_core(q, k, v, layout, kind="ada", compressor=None, alpha=None, far_bias=None, distance_bias=None):
+    """Compile the calling layer, or use compiled_attention for standalone projected inputs."""
+    if not q.is_cuda:
+        raise ValueError("the accelerated path requires CUDA")
+    c = layout.config
+    if kind == "ada" and c.compressor == "quadrature2":
+        raise ValueError("quadrature2 is an experimental reference-only compressor")
+    q, k, v, mass = prepare_qkv(q, k, v, layout, kind, compressor)
+    if kind == "full" and layout.unrestricted:
+        with sdpa_kernel(SDPBackend.FLASH_ATTENTION):
+            return F.scaled_dot_product_attention(q, k, v, is_causal=False)
+    mod = None
+    if kind == "ada":
+        n = q.size(2)
+        local, far = regional_terms(q, layout, alpha, far_bias)
+        # A common row shift cancels in softmax. Center on the local offset so
+        # its gradient does not rely on cancellation across many raw keys.
+        delta_region = far - local
+        logmass = torch.where(mass > 0, mass, 1.0).log()
+        def mod(score, b, h, qi, ki):
+            i = qi.clamp_max(n - 1)
+            slot = (ki - n).clamp(0, logmass.size(2) - 1)
+            summary = delta_region[b, h, i] + logmass[b, h, slot]
+            if distance_bias is not None:
+                delta = slot // c.slots - i // c.block_size
+                summary = summary + distance_bias[h, delta.clamp(-c.distance_clip, c.distance_clip) + c.distance_clip]
+            return score + torch.where(ki < n, 0.0, summary)
+    options = {"BACKEND": "TRITON"}
+    if c.tile_size == 64:
+        options.update(fwd_BLOCK_M=64, fwd_BLOCK_N=64)
+    out = flex_attention(q, k, v, score_mod=mod, block_mask=layout.masks[kind],
+                         kernel_options=options)
+    return (out * layout.valid[:, None, :, None])[:, :, :layout.length]
+
+
+compiled_attention = torch.compile(flex_core, dynamic=False, fullgraph=True)
