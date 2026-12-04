@@ -49,9 +49,12 @@ def profile_case(variant, n, b, heads):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--output", required=True, type=Path)
+    p.add_argument("--variants", nargs="+", default=["mean1", "soft2", "calibrated"],
+                   choices=["mean1", "soft2", "calibrated", "factorized", "factorized_calibrated",
+                            "threshold", "threshold_factorized"])
     args = p.parse_args()
     result = dict(git_commit=subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
                   shape=[2, 6, 2048, 64], gpu=torch.cuda.get_device_name(), torch=torch.__version__,
                   precision="BF16 autocast, FP32 parameters", seed=17, warmup=10, profiled_backwards=3)
-    result["variants"] = {v: profile_case(v, 2048, 2, 6) for v in ("mean1", "soft2", "calibrated")}
+    result["variants"] = {v: profile_case(v, 2048, 2, 6) for v in args.variants}
     args.output.write_text(json.dumps(result, indent=2) + "\n")

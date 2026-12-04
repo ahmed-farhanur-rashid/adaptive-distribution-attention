@@ -16,6 +16,10 @@ class ADAConfig:
     tile_size: int = 128
     distance_clip: int = 0  # optional summary-only signed relative block bias
 
+    factorized_scores: bool = False
+    adaptive_threshold: bool = False
+    factorized_fp32: bool = False
+
     def __post_init__(self):
         if self.compressor not in ("mean1", "soft2", "quadrature2"):
             raise ValueError("unknown compressor")
@@ -23,6 +27,12 @@ class ADAConfig:
             raise ValueError("invalid attention geometry")
         if not 0 < self.assignment_eps < 0.5 or self.variance_eps <= 0:
             raise ValueError("invalid pooling epsilon")
+        if self.factorized_fp32 and not self.factorized_scores:
+            raise ValueError("factorized_fp32 requires factorized_scores")
+        if self.adaptive_threshold and self.compressor != "soft2":
+            raise ValueError("adaptive_threshold requires soft2")
+        if self.factorized_scores and self.distance_clip:
+            raise ValueError("factorized scores support region bias only; use the original backend for distance bias")
         if self.gamma_clip is not None and self.gamma_clip <= 0:
             raise ValueError("gamma_clip must be positive")
 

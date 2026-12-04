@@ -16,6 +16,9 @@ class Compressor(nn.Module):
         if config.compressor == "soft2":
             self.raw_tau = nn.Parameter(torch.full((heads,), math.log(1 / 2.5)))
 
+        if config.adaptive_threshold:
+            self.raw_threshold = nn.Parameter(torch.zeros(heads))
+
     def forward(self, k: Tensor, v: Tensor, valid: Tensor):
         c = self.config
         b, h, n, d = k.shape
@@ -39,6 +42,9 @@ class Compressor(nn.Module):
             if c.standardize:
                 z = z * torch.rsqrt(var + c.variance_eps)
             tau = 0.5 + 3.5 * self.raw_tau.to(dtype).sigmoid()
+            if c.adaptive_threshold:
+                threshold = 4.0 * self.raw_threshold.to(dtype).tanh()
+                z = z - threshold[None, :, None, None]
             a = c.assignment_eps + (1 - 2 * c.assignment_eps) * (tau[None, :, None, None] * z).sigmoid()
             weights = torch.stack((a, 1 - a), -2) * active.unsqueeze(-2)
             masses = weights.sum(-1)

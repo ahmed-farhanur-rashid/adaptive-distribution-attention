@@ -1,4 +1,6 @@
 """Static-shape accelerated path for PyTorch 2.12. Prepare masks outside forward."""
+import math
+
 import torch
 from torch.nn import functional as F
 from torch.nn.attention import SDPBackend, sdpa_kernel
@@ -41,6 +43,26 @@ def prepare_mask(layout, kind):
     layout.masks[kind] = _create_mask(mask, bsz, None, n, kv_len, device=valid.device, BLOCK_SIZE=c.tile_size)
 
 
+def factorized_qk(q, k, mass, local, far):
+    """Encode the raw (unshifted) calibrated logits with three coordinates.
+
+    Q extras are sqrt(D) times [1, local, far]. Raw K extras are [0, 1, 0]
+    and summary extras are [log(mass), 0, 1]. Zero-pad Q/K to a kernel width;
+    the caller applies 1/sqrt(original D). V keeps its original width.
+    """
+    d = q.size(-1)
+    scale = math.sqrt(d)
+    q_extra = torch.stack((torch.ones_like(local), local, far), dim=-1) * scale
+    logmass = torch.where(mass > 0, mass, 1.0).log()
+    raw = torch.stack((torch.zeros_like(local), torch.ones_like(local), torch.zeros_like(local)), -1)
+    summary = torch.stack((logmass, torch.zeros_like(mass), torch.ones_like(mass)), -1)
+    k_extra = torch.cat((raw, summary), dim=2)
+    padded = 1 << (d + 2).bit_length()
+    def extend(content, extra):
+        return F.pad(torch.cat((content, extra.to(content.dtype)), -1), (0, padded - d - 3))
+    return extend(q, q_extra), extend(k, k_extra)
+
+
 def flex_core(q, k, v, layout, kind="ada", compressor=None, alpha=None, far_bias=None, distance_bias=None):
     """Compile the calling layer, or use compiled_attention for standalone projected inputs."""
     if not q.is_cuda:
@@ -48,12 +70,23 @@ def flex_core(q, k, v, layout, kind="ada", compressor=None, alpha=None, far_bias
     c = layout.config
     if kind == "ada" and c.compressor == "quadrature2":
         raise ValueError("quadrature2 is an experimental reference-only compressor")
+    output_dtype = q.dtype
+    high_precision = kind == "ada" and c.factorized_fp32
+    if high_precision:
+        q, k, v = q.float(), k.float(), v.float()
     q, k, v, mass = prepare_qkv(q, k, v, layout, kind, compressor)
     if kind == "full" and layout.unrestricted:
         with sdpa_kernel(SDPBackend.FLASH_ATTENTION):
             return F.scaled_dot_product_attention(q, k, v, is_causal=False)
     mod = None
-    if kind == "ada":
+    scale = None
+    if kind == "ada" and c.factorized_scores:
+        if distance_bias is not None:
+            raise ValueError("factorized scores do not implement the optional distance table")
+        scale = 1.0 / math.sqrt(q.size(-1))
+        local, far = regional_terms(q, layout, alpha, far_bias)
+        q, k = factorized_qk(q, k, mass, local, far)
+    elif kind == "ada":
         n = q.size(2)
         # A common row shift cancels in softmax. Center on the local offset so
         # its gradient does not rely on cancellation across many raw keys.
@@ -78,10 +111,19 @@ def flex_core(q, k, v, layout, kind="ada", compressor=None, alpha=None, far_bias
                 summary = summary + distance_bias[h, delta.clamp(-c.distance_clip, c.distance_clip) + c.distance_clip]
             return score + torch.where(ki < n, 0.0, summary)
     options = {"BACKEND": "TRITON"}
-    if c.tile_size == 64:
+    # FP32 widened Q/K exceed the SM120 shared-memory limit at stock tile sizes.
+    if c.factorized_scores and q.dtype == torch.float32:
+        options.update(fwd_BLOCK_M=32, fwd_BLOCK_N=32, bwd_BLOCK_M1=32, bwd_BLOCK_N1=32,
+                       bwd_BLOCK_M2=32, bwd_BLOCK_N2=32)
+    elif c.tile_size == 64:
         options.update(fwd_BLOCK_M=64, fwd_BLOCK_N=64)
-    out = flex_attention(q, k, v, score_mod=mod, block_mask=layout.masks[kind],
-                         kernel_options=options)
+    if high_precision:
+        with torch.autocast("cuda", enabled=False):
+            out = flex_attention(q, k, v, scale=scale, block_mask=layout.masks[kind], kernel_options=options)
+        out = out.to(output_dtype)
+    else:
+        out = flex_attention(q, k, v, score_mod=mod, scale=scale, block_mask=layout.masks[kind],
+                             kernel_options=options)
     return (out * layout.valid[:, None, :, None])[:, :, :layout.length]
 
 

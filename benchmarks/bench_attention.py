@@ -54,14 +54,20 @@ class Stack(nn.Module):
         return (loss * valid).sum() / valid.sum().clamp_min(1)
 
 
-VARIANTS = ("full", "swa512", "swa192", "block_local", "mean1", "soft2", "calibrated", "hybrid", "hybrid_ada")
+VARIANTS = ("full", "swa512", "swa192", "block_local", "mean1", "soft2", "calibrated", "hybrid", "hybrid_ada",
+            "factorized", "factorized_calibrated", "threshold", "threshold_factorized", "threshold_factorized_fp32")
 
 
 def spec(variant, depth, tile):
     c = ADAConfig(compressor="mean1" if variant == "mean1" else "soft2",
                   window=192 if variant == "swa192" else 512, tile_size=tile,
-                  calibration=variant in ("calibrated", "hybrid_ada"))
+                  calibration=variant in ("calibrated", "hybrid_ada", "factorized_calibrated"),
+                  factorized_scores=variant in ("factorized", "factorized_calibrated", "threshold_factorized", "threshold_factorized_fp32"),
+                  adaptive_threshold=variant in ("threshold", "threshold_factorized", "threshold_factorized_fp32"),
+                  factorized_fp32=variant == "threshold_factorized_fp32")
     kind = {"swa512": "swa", "swa192": "swa", "mean1": "ada", "soft2": "ada", "calibrated": "ada"}.get(variant, variant)
+    if c.factorized_scores or c.adaptive_threshold:
+        kind = "ada"
     return c, layer_schedule(kind, depth)
 
 
