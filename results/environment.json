@@ -1,0 +1,16 @@
+{
+  "python": "3.12.16",
+  "torch": "2.12.0+cu130",
+  "cuda_build": "13.0",
+  "triton": "3.7.0",
+  "cuda_available": true,
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "capability": [
+    12,
+    0
+  ],
+  "total_memory": 16608133120,
+  "properties": "_CudaDeviceProperties(name='NVIDIA GeForce RTX 5070 Ti', major=12, minor=0, total_memory=15838MB, multi_processor_count=70, uuid=18ce991d-3a63-1e80-4f8c-0133fbd5b190, pci_bus_id=1, pci_device_id=0, pci_domain_id=0, L2_cache_size=48MB)",
+  "bf16": true,
+  "bf16_backward_finite": true
+}
