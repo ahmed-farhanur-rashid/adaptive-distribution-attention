@@ -91,3 +91,20 @@ def test_module_cuda(kind, name, parity_errors):
             loss.backward()
             optimizer.step()
         assert loss.isfinite() and counters["stats"]["unique_graphs"] == graphs
+
+
+@pytest.mark.parametrize("name,calibration", [("mean1", False), ("soft2", False), ("soft2", True)])
+def test_inference_batch_one(name, calibration, parity_errors):
+    c = ADAConfig(compressor=name, calibration=calibration)
+    base = torch.arange(1024, device="cuda")[None]
+    layout = prepare_layout(torch.ones_like(base, dtype=torch.bool), base, base * 0, c)
+    ref = Attention(384, 6, c).cuda()
+    model = copy.deepcopy(ref)
+    model.backend = "flex"
+    prepare_mask(layout, "ada")
+    x = torch.randn(1, 1024, 384, device="cuda")
+    with torch.no_grad():
+        expected = ref(x, layout)
+        with torch.autocast("cuda", dtype=torch.bfloat16):
+            actual = torch.compile(model, dynamic=False, fullgraph=True)(x, layout)
+    check(f"inference_{name}_{calibration}", actual, expected, parity_errors)

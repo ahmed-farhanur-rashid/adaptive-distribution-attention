@@ -20,9 +20,9 @@
     "max_abs_over_peak": 0.0055101995005471536
   },
   "19_direction": {
-    "relative_l2": 0.012089889496564865,
-    "max_abs": 0.00189991295337677,
-    "max_abs_over_peak": 0.014391931551381614
+    "relative_l2": 0.012089868076145649,
+    "max_abs": 0.0018998980522155762,
+    "max_abs_over_peak": 0.014391818674372404
   },
   "19_tau": {
     "relative_l2": 0.019435273483395576,
@@ -60,14 +60,14 @@
     "max_abs_over_peak": 0.004577576292567748
   },
   "37_direction": {
-    "relative_l2": 0.012590932659804821,
-    "max_abs": 0.0020816978067159653,
-    "max_abs_over_peak": 0.016363977815800203
+    "relative_l2": 0.012590955011546612,
+    "max_abs": 0.002081718295812607,
+    "max_abs_over_peak": 0.01636413887814164
   },
   "37_tau": {
-    "relative_l2": 0.006935975980013609,
-    "max_abs": 0.0012937039136886597,
-    "max_abs_over_peak": 0.007020947442564964
+    "relative_l2": 0.006935827899724245,
+    "max_abs": 0.001293674111366272,
+    "max_abs_over_peak": 0.007020785704985803
   },
   "37_alpha": {
     "relative_l2": 0.0032118160743266344,
@@ -105,14 +105,14 @@
     "max_abs_over_peak": 0.0017568151962173665
   },
   "ada_soft2_compressor.direction": {
-    "relative_l2": 0.028605522587895393,
-    "max_abs": 0.0010301116853952408,
-    "max_abs_over_peak": 0.034854365138387154
+    "relative_l2": 0.028605516999959946,
+    "max_abs": 0.0010301154106855392,
+    "max_abs_over_peak": 0.03485449118552374
   },
   "ada_soft2_compressor.raw_tau": {
-    "relative_l2": 0.03246697038412094,
-    "max_abs": 0.0009089907398447394,
-    "max_abs_over_peak": 0.03224599238337267
+    "relative_l2": 0.03246689960360527,
+    "max_abs": 0.0009089880622923374,
+    "max_abs_over_peak": 0.03224589739853885
   },
   "ada_soft2_calibrate.weight": {
     "relative_l2": 0.005815246142446995,
@@ -233,5 +233,20 @@
     "relative_l2": 0.0016388044459745288,
     "max_abs": 0.1191720962524414,
     "max_abs_over_peak": 0.0017568151962173665
+  },
+  "inference_mean1_False": {
+    "relative_l2": 0.002733754925429821,
+    "max_abs": 0.0005062296986579895,
+    "max_abs_over_peak": 0.004797248894786436
+  },
+  "inference_soft2_False": {
+    "relative_l2": 0.002726232632994652,
+    "max_abs": 0.0005083233118057251,
+    "max_abs_over_peak": 0.004812569648095393
+  },
+  "inference_soft2_True": {
+    "relative_l2": 0.0027338364161551,
+    "max_abs": 0.0005041360855102539,
+    "max_abs_over_peak": 0.004764079359828948
   }
 }

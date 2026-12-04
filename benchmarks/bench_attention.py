@@ -205,9 +205,9 @@ def main():
                     run(args, row)
                     row["status"] = "ok"
                 except torch.OutOfMemoryError as exc:
-                    row.update(status="oom", error=str(exc))
+                    row.update(status="oom", error=str(exc).splitlines()[0])
                 except Exception as exc:
-                    row.update(status="error", error=str(exc))
+                    row.update(status="error", error=str(exc).splitlines()[0])
                     error = exc
                 row["wall_seconds"] = time.perf_counter() - start
                 with args.output.open("a") as f:

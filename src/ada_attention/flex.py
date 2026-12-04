@@ -55,15 +55,24 @@ def flex_core(q, k, v, layout, kind="ada", compressor=None, alpha=None, far_bias
     mod = None
     if kind == "ada":
         n = q.size(2)
-        local, far = regional_terms(q, layout, alpha, far_bias)
         # A common row shift cancels in softmax. Center on the local offset so
         # its gradient does not rely on cancellation across many raw keys.
-        delta_region = far - local
-        logmass = torch.where(mass > 0, mass, 1.0).log()
+        delta_region = None
+        if c.calibration and (alpha is not None or far_bias is not None):
+            local, far = regional_terms(q, layout, alpha, far_bias)
+            delta_region = far - local
+        logmass = torch.where(mass > 0, mass, 1.0).log() if c.slots > 1 else None
+        counts = layout.counts
+        num_slots = mass.size(2)
         def mod(score, b, h, qi, ki):
             i = qi.clamp_max(n - 1)
-            slot = (ki - n).clamp(0, logmass.size(2) - 1)
-            summary = delta_region[b, h, i] + logmass[b, h, slot]
+            slot = (ki - n).clamp(0, num_slots - 1)
+            if logmass is None:
+                summary = counts[b, slot].to(torch.float32).clamp_min(1).log()
+            else:
+                summary = logmass[b, h, slot]
+            if delta_region is not None:
+                summary = summary + delta_region[b, h, i]
             if distance_bias is not None:
                 delta = slot // c.slots - i // c.block_size
                 summary = summary + distance_bias[h, delta.clamp(-c.distance_clip, c.distance_clip) + c.distance_clip]
