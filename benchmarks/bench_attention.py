@@ -173,6 +173,7 @@ def main():
     p.add_argument("--modes", nargs="+", choices=("forward", "backward", "step", "step_rebuild"),
                    default=["forward", "backward", "step"])
     p.add_argument("--output", type=Path, required=True, help="append one JSON object per variant/shape")
+    p.add_argument("--resume", action="store_true", help="skip successful matching cases already in the output file")
     args = p.parse_args()
     if not torch.cuda.is_available() or not torch.cuda.is_bf16_supported():
         p.error("a CUDA GPU supporting BF16 is required")
@@ -191,9 +192,27 @@ def main():
                     generator=None, tokenizer_hash=None, checkpoint=None, data="seeded synthetic tensors",
                     arguments={**vars(args), "output": str(args.output)})
     args.output.parent.mkdir(parents=True, exist_ok=True)
+    # Match the numerical setup and timing protocol, including the source digest.
+    # A rerun after an error or an OOM is permitted and retains its original record.
+    def case_key(row):
+        opts = row["arguments"]
+        return (row["source_sha256"], row["variant"], row["sequence_length"], row["batch"],
+                row["environment"]["gpu"],
+                row["environment"]["torch"], opts["scope"], opts["heads"], opts["depth"], opts["ffn"],
+                opts["tile"], opts["padding"], opts["seed"], opts["warmup"], opts["iters"], opts["repeats"],
+                tuple(opts["modes"]))
+    done = set()
+    if args.resume and args.output.exists():
+        with args.output.open() as f:
+            for line in f:
+                prior = json.loads(line)
+                if prior["status"] == "ok":
+                    done.add(case_key(prior))
     for n in args.lengths:
         for b in args.batches:
             for variant in args.variants:
+                if case_key(dict(**manifest, variant=variant, sequence_length=n, batch=b)) in done:
+                    continue
                 torch.compiler.reset()
                 gc.collect()
                 torch.cuda.empty_cache()
