@@ -9,3 +9,5 @@ checkpoints/
 *.pt
 build/
 dist/
+.venv/
+.venv

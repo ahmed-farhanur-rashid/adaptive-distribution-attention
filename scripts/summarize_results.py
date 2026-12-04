@@ -60,6 +60,7 @@ def render(directory):
 
 def plot_stack(directory):
     import matplotlib.pyplot as plt
+    from matplotlib.ticker import LogLocator, StrMethodFormatter
 
     rows = [json.loads(line) for line in (directory / "stack_sweep.jsonl").read_text().splitlines()]
     batches = sorted({r["batch"] for r in rows})
@@ -76,6 +77,8 @@ def plot_stack(directory):
                     color=color, marker=marker, label=label)
         ax.set(title=f"Batch {batch}", xlabel="Sequence length (tokens)", xscale="log", yscale="log")
         ax.set_xticks([512, 1024, 2048, 4096], labels=["512", "1024", "2048", "4096"])
+        ax.yaxis.set_major_locator(LogLocator(base=10, subs=(1, 2, 5)))
+        ax.yaxis.set_major_formatter(StrMethodFormatter("{x:g}"))
         ax.minorticks_off()
         ax.grid(axis="y", alpha=.25)
     axes[0, 0].set_ylabel("Optimizer step (ms, log scale)")

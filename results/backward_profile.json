@@ -1,0 +1,212 @@
+{
+  "git_commit": "d097c1aa2bf6fdd7f44163c88fd139821af31ef1",
+  "shape": [
+    2,
+    6,
+    2048,
+    64
+  ],
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "torch": "2.12.0+cu130",
+  "precision": "BF16 autocast, FP32 parameters",
+  "seed": 17,
+  "warmup": 10,
+  "profiled_backwards": 3,
+  "variants": {
+    "mean1": {
+      "total_kernel_us": 419.8330000000001,
+      "top_kernels": [
+        {
+          "name": "triton_tem_fused_flex_attention_backward_mul_transpose_unsqueeze_view_5",
+          "mean_backward_us": 285.53833333333324,
+          "fraction": 0.6801236047031396
+        },
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_64x64_32x6_nt_align8>(cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_64x64_32x6_nt_align8::Params)",
+          "mean_backward_us": 60.821999999999655,
+          "fraction": 0.14487188953702934
+        },
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_64x64_32x6_nn_align8>(cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_64x64_32x6_nn_align8::Params)",
+          "mean_backward_us": 16.55500000000029,
+          "fraction": 0.03943234571841729
+        },
+        {
+          "name": "triton_poi_fused__to_copy_add_div_expand_mul_slice_squeeze_stack_unsqueeze_view_8",
+          "mean_backward_us": 11.231999999999971,
+          "fraction": 0.026753494841996624
+        },
+        {
+          "name": "triton_poi_fused__to_copy_add_cos_mul_neg_select_sin_slice_slice_backward_view_6",
+          "mean_backward_us": 11.103999999999967,
+          "fraction": 0.02644861170989409
+        },
+        {
+          "name": "triton_poi_fused_clone_permute_stack_9",
+          "mean_backward_us": 6.901666666666793,
+          "fraction": 0.01643907617235137
+        },
+        {
+          "name": "triton_per_fused_flex_attention_backward_mul_transpose_unsqueeze_view_4",
+          "mean_backward_us": 5.813333333333351,
+          "fraction": 0.013846775582989784
+        },
+        {
+          "name": "triton_poi_fused_mul_unsqueeze_0",
+          "mean_backward_us": 4.309333333333295,
+          "fraction": 0.010264398780784964
+        },
+        {
+          "name": "triton_red_fused__unsafe_view_clone_permute_stack_sum_view_10",
+          "mean_backward_us": 4.29866666666688,
+          "fraction": 0.010238991853110353
+        },
+        {
+          "name": "void cublasLt::splitKreduce_kernel<32, 16, int, __nv_bfloat16, __nv_bfloat16, float, __nv_bfloat16, false, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, true, false, false, false>(cublasLt::cublasSplitKParams<float>, __nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, float const*, float const*, __nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, void*, long, float*, int*, float*, float*, float const*, float const*, float const*, float const*, float const*)",
+          "mean_backward_us": 3.1466666666663814,
+          "fraction": 0.007495043664186428
+        },
+        {
+          "name": "triton_red_fused_mul_sum_unsqueeze_view_1",
+          "mean_backward_us": 2.805333333333389,
+          "fraction": 0.006682021978580503
+        },
+        {
+          "name": "triton_per_fused__unsafe_view_clone_permute_stack_sum_view_11",
+          "mean_backward_us": 1.7706666666667843,
+          "fraction": 0.004217549994085229
+        }
+      ]
+    },
+    "soft2": {
+      "total_kernel_us": 3681.43033333333,
+      "top_kernels": [
+        {
+          "name": "triton_tem_fused_flex_attention_backward_mul_transpose_unsqueeze_view_6",
+          "mean_backward_us": 3498.7723333333324,
+          "fraction": 0.950383958553791
+        },
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_64x64_32x6_nt_align8>(cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_64x64_32x6_nt_align8::Params)",
+          "mean_backward_us": 59.7233333333329,
+          "fraction": 0.016222861204942794
+        },
+        {
+          "name": "triton_poi_fused__to_copy_add_div_expand_gt_mul_scalar_tensor_slice_squeeze_stack_sum_unsqueeze_view_where_17",
+          "mean_backward_us": 30.016333333333627,
+          "fraction": 0.008153443258603106
+        },
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_64x64_32x6_nn_align8>(cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_64x64_32x6_nn_align8::Params)",
+          "mean_backward_us": 16.885333333333165,
+          "fraction": 0.0045866230797431485
+        },
+        {
+          "name": "triton_poi_fused__to_copy_add_cos_mul_neg_select_sin_slice_slice_backward_view_7",
+          "mean_backward_us": 11.786666666666859,
+          "fraction": 0.0032016541396818147
+        },
+        {
+          "name": "triton_poi_fused_clone_permute_stack_18",
+          "mean_backward_us": 6.794999999999467,
+          "fraction": 0.0018457499897456902
+        },
+        {
+          "name": "triton_per_fused_flex_attention_backward_mul_transpose_unsqueeze_view_4",
+          "mean_backward_us": 6.079999999999776,
+          "fraction": 0.001651531999654785
+        },
+        {
+          "name": "triton_per_fused__to_copy_expand_mul_slice_sum_unsqueeze_view_9",
+          "mean_backward_us": 5.845333333332746,
+          "fraction": 0.001587788659317131
+        },
+        {
+          "name": "triton_per_fused__to_copy_add_expand_mul_sum_unsqueeze_view_10",
+          "mean_backward_us": 5.802666666666179,
+          "fraction": 0.0015761989610739659
+        },
+        {
+          "name": "triton_poi_fused__to_copy_add_div_expand_gt_mul_scalar_tensor_stack_sum_unsqueeze_view_where_11",
+          "mean_backward_us": 5.707000000000032,
+          "fraction": 0.0015502126845444502
+        },
+        {
+          "name": "triton_poi_fused_mul_unsqueeze_0",
+          "mean_backward_us": 5.2906666666661595,
+          "fraction": 0.0014371225821556578
+        },
+        {
+          "name": "triton_red_fused__to_copy_add_div_expand_mul_sum_unsqueeze_view_15",
+          "mean_backward_us": 4.351999999999558,
+          "fraction": 0.0011821492208054537
+        }
+      ]
+    },
+    "calibrated": {
+      "total_kernel_us": 3943.3616666666694,
+      "top_kernels": [
+        {
+          "name": "triton_tem_fused_flex_attention_backward_mul_transpose_unsqueeze_view_7",
+          "mean_backward_us": 3743.7446666666665,
+          "fraction": 0.9493789774122495
+        },
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_64x64_32x6_nt_align8>(cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_64x64_32x6_nt_align8::Params)",
+          "mean_backward_us": 60.25600000000005,
+          "fraction": 0.015280363581495824
+        },
+        {
+          "name": "triton_poi_fused__to_copy_add_div_expand_gt_mul_scalar_tensor_slice_squeeze_stack_sum_unsqueeze_view_where_22",
+          "mean_backward_us": 30.112000000000386,
+          "fraction": 0.007636124338920735
+        },
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_64x64_32x6_nn_align8>(cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_64x64_32x6_nn_align8::Params)",
+          "mean_backward_us": 17.077333333333097,
+          "fraction": 0.0043306535836386
+        },
+        {
+          "name": "triton_poi_fused__to_copy_add_cos_mul_neg_select_sin_slice_slice_backward_view_8",
+          "mean_backward_us": 11.541333333333267,
+          "fraction": 0.0029267752514035
+        },
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_32x32_32x1_nt_align2>(cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_32x32_32x1_nt_align2::Params)",
+          "mean_backward_us": 8.586333333333036,
+          "fraction": 0.002177414617054661
+        },
+        {
+          "name": "triton_poi_fused_clone_permute_stack_23",
+          "mean_backward_us": 6.847999999999956,
+          "fraction": 0.001736589382071207
+        },
+        {
+          "name": "triton_per_fused_flex_attention_backward_mul_transpose_unsqueeze_view_4",
+          "mean_backward_us": 5.856666666666835,
+          "fraction": 0.0014851964292733732
+        },
+        {
+          "name": "triton_per_fused__to_copy_add_expand_mul_sum_unsqueeze_view_11",
+          "mean_backward_us": 5.7280000000000655,
+          "fraction": 0.0014525677541623906
+        },
+        {
+          "name": "triton_per_fused__to_copy_expand_mul_slice_sum_unsqueeze_view_10",
+          "mean_backward_us": 5.6853333333334986,
+          "fraction": 0.0014417478826230313
+        },
+        {
+          "name": "triton_poi_fused_mul_unsqueeze_0",
+          "mean_backward_us": 5.077666666666421,
+          "fraction": 0.001287649243433099
+        },
+        {
+          "name": "triton_poi_fused__to_copy_add_div_expand_gt_mul_scalar_tensor_stack_sum_unsqueeze_view_where_12",
+          "mean_backward_us": 4.992333333333287,
+          "fraction": 0.0012660095003543803
+        }
+      ]
+    }
+  }
+}
