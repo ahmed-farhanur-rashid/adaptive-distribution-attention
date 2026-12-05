@@ -74,3 +74,7 @@ The stack benchmark defaults to three pre-norm layers, six heads, width 384, and
 `ADAConfig(adaptive_threshold=True)` adds one parameter per soft2 head. Its effective threshold is `4*tanh(raw_threshold)` in projected-key units, applied after the optional standardization and before multiplication by temperature. Zero initialization reproduces the original split. The two flags can be enabled independently. When combining them, the native BF16 path missed the threshold-gradient check. Use `factorized_fp32=True` with factorization for the validated higher-precision core. The benchmark report quantifies its cost.
 
 Measurements and reproduction commands for these options are in the [revised milestone report](results/revision/MILESTONE.md).
+
+## Gate 2
+
+The [Gate 2 milestone](results/gate2/MILESTONE.md) reports frozen multilingual-encoder approximation on document-disjoint Bangla and English samples, followed by a three-seed bidirectional recall screen. It includes the equal-budget contiguous-half control, layer/head measurements, paired comparisons, runtime, VRAM and reproduction commands.

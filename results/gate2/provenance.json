@@ -1,0 +1,50 @@
+{
+  "implementation_commit": "9b23cc6f47d6aeb0360aed324d38e4ed4979846f",
+  "initial_implementation": "9ea7904",
+  "initial_run_git_note": "The initial raw run records identify c10c902, the checkout before the experimental source files were committed. Their numerical implementation was committed at 9ea7904. Static half-count CUDA fix and final half2 timings use 9b23cc6.",
+  "model_files": {
+    "config.json": "67ab80c9a476e7c2d189cd03f95d297b04bd1d90e99765323af155ab6308960e",
+    "model.safetensors": "fcf002be901b9ad708e0df430b8d18deaa4b3fe3519e24e9017a5ee17ca2c228",
+    "tokenizer.json": "f4a4d5bf7301717e261fafbe26e1eb967f6ba4cb3ae0ab7a29f4642ec229f386",
+    "vocab.txt": "fe0fda7c425b48c516fc8f160d594c8022a0808447475c1a7c6d6479763f310c",
+    "tokenizer_config.json": "0f6d13e6f4da6f9e24f22ada6bc3be571123d858d7c0c05a8a7cd55a9c23c2e8"
+  },
+  "sources": {
+    "benchmarks/gate2_data.py": "efba863a2630058cc0662f9c17a25f0a6c3eaf4e328f11cadbbd2a7fe3000c6c",
+    "benchmarks/gate2_encoder.py": "24ff05ec20ea22e613a74bcd0fea36b5878b6c3f2f4a7131fcfd18c216296ab2",
+    "benchmarks/gate2_recall.py": "183ddacac48a994e08df341d55ca52fd9a0f5cdf256b70a06fb596dcce771006",
+    "benchmarks/gate2_summary.py": "7d65175c61ee0b4fb198ec5526c1c5b41c0e45636cdfddb6146d6d12746e844b",
+    "benchmarks/bench_attention.py": "d145d4c8b7a133b90b81864a3fd8eae31ceb3f18e115679698ab9f3abdc4c048",
+    "src/ada_attention/__init__.py": "4b76a6d79c2c0082f65928545dbe6cb9d995a9fdda26d402bf3f49b1225b3f6c",
+    "src/ada_attention/attention.py": "f45043731e33c593a8d66af6cb46a150719d1858f00cb235bacebc635dfeb440",
+    "src/ada_attention/config.py": "5d1c2998355b95fa157677ab735bfeab0ef1cc09faa0d991d874d7d89de59d62",
+    "src/ada_attention/flex.py": "edcdc02b1145d1d909aca2cc80af5ed7b5e11aa161139baa5063bc27ba2fe32f",
+    "src/ada_attention/masking.py": "a099394c7bda4445948b55209aa2762b18eb3a879a810916bb3c6cf8141a125b",
+    "src/ada_attention/pooling.py": "94b6514ab959ca4430a0ef5991e35521950bf43d5ed1bbfc9183fa9cefb85470",
+    "src/ada_attention/position.py": "8341bef5a6651f44ffb0215851eb96aa39b282bdfe8a942d9cf2f2f46eb6f974",
+    "src/ada_attention/reference.py": "01ecbb96784521691eea11578692a13d95857ea8986b3b113ed8a5be20992001"
+  },
+  "packages": {
+    "torch": "2.12.0+cu130",
+    "triton": "3.7.0",
+    "numpy": "2.5.2",
+    "transformers": "5.17.0",
+    "huggingface-hub": "1.33.0",
+    "safetensors": "0.8.0",
+    "pytest": "9.1.1"
+  },
+  "python": "3.12.16",
+  "cuda_build": "13.0",
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "precision": {
+    "encoder": "FP32",
+    "recall": "BF16 autocast with FP32 parameters"
+  },
+  "test_results": {
+    "cpu_passed": 38,
+    "cuda_passed": 15,
+    "cuda_expected_failures": 1,
+    "cuda_warnings": 14
+  },
+  "document_manifest_sha256": "d0e30783da7e71151a42c60192926277a169f1211121dfac32ed7f5dc68c7fe8"
+}

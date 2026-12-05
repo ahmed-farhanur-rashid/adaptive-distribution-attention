@@ -1,0 +1,619 @@
+{
+  "seeds": [
+    17,
+    23,
+    37
+  ],
+  "results": [
+    {
+      "variant": "full",
+      "accuracy_by_seed": [
+        0.7724609375,
+        0.8251953125,
+        0.8154296875
+      ],
+      "mean": 0.8043619791666666,
+      "sd": 0.028055288315644848,
+      "strata": [
+        {
+          "direction": "right",
+          "distance": [
+            40,
+            63
+          ],
+          "distractors": 3,
+          "accuracy": 0.796875,
+          "swapped_accuracy": 0.8098958333333334
+        },
+        {
+          "direction": "right",
+          "distance": [
+            40,
+            63
+          ],
+          "distractors": 7,
+          "accuracy": 0.8098958333333334,
+          "swapped_accuracy": 0.7890625
+        },
+        {
+          "direction": "right",
+          "distance": [
+            64,
+            95
+          ],
+          "distractors": 3,
+          "accuracy": 0.8255208333333334,
+          "swapped_accuracy": 0.8385416666666666
+        },
+        {
+          "direction": "right",
+          "distance": [
+            64,
+            95
+          ],
+          "distractors": 7,
+          "accuracy": 0.765625,
+          "swapped_accuracy": 0.8098958333333334
+        },
+        {
+          "direction": "left",
+          "distance": [
+            40,
+            63
+          ],
+          "distractors": 3,
+          "accuracy": 0.8385416666666666,
+          "swapped_accuracy": 0.8307291666666666
+        },
+        {
+          "direction": "left",
+          "distance": [
+            40,
+            63
+          ],
+          "distractors": 7,
+          "accuracy": 0.8307291666666666,
+          "swapped_accuracy": 0.8098958333333334
+        },
+        {
+          "direction": "left",
+          "distance": [
+            64,
+            95
+          ],
+          "distractors": 3,
+          "accuracy": 0.7994791666666666,
+          "swapped_accuracy": 0.8463541666666666
+        },
+        {
+          "direction": "left",
+          "distance": [
+            64,
+            95
+          ],
+          "distractors": 7,
+          "accuracy": 0.7682291666666666,
+          "swapped_accuracy": 0.7682291666666666
+        }
+      ],
+      "active_parameters": 132832,
+      "mean_steady_s": 2.3387279736666264,
+      "mean_train_wall_s": 3.4617928026666127,
+      "peak_allocated": 98910720,
+      "peak_reserved": 111149056
+    },
+    {
+      "variant": "swa",
+      "accuracy_by_seed": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "strata": [
+        {
+          "direction": "right",
+          "distance": [
+            40,
+            63
+          ],
+          "distractors": 3,
+          "accuracy": 0.0,
+          "swapped_accuracy": 0.0
+        },
+        {
+          "direction": "right",
+          "distance": [
+            40,
+            63
+          ],
+          "distractors": 7,
+          "accuracy": 0.0,
+          "swapped_accuracy": 0.0
+        },
+        {
+          "direction": "right",
+          "distance": [
+            64,
+            95
+          ],
+          "distractors": 3,
+          "accuracy": 0.0,
+          "swapped_accuracy": 0.0
+        },
+        {
+          "direction": "right",
+          "distance": [
+            64,
+            95
+          ],
+          "distractors": 7,
+          "accuracy": 0.0,
+          "swapped_accuracy": 0.0
+        },
+        {
+          "direction": "left",
+          "distance": [
+            40,
+            63
+          ],
+          "distractors": 3,
+          "accuracy": 0.0,
+          "swapped_accuracy": 0.0
+        },
+        {
+          "direction": "left",
+          "distance": [
+            40,
+            63
+          ],
+          "distractors": 7,
+          "accuracy": 0.0,
+          "swapped_accuracy": 0.0
+        },
+        {
+          "direction": "left",
+          "distance": [
+            64,
+            95
+          ],
+          "distractors": 3,
+          "accuracy": 0.0,
+          "swapped_accuracy": 0.0
+        },
+        {
+          "direction": "left",
+          "distance": [
+            64,
+            95
+          ],
+          "distractors": 7,
+          "accuracy": 0.0,
+          "swapped_accuracy": 0.0
+        }
+      ],
+      "active_parameters": 132832,
+      "mean_steady_s": 2.2128497323333627,
+      "mean_train_wall_s": 4.876069144333353,
+      "peak_allocated": 147450880,
+      "peak_reserved": 159383552
+    },
+    {
+      "variant": "hybrid",
+      "accuracy_by_seed": [
+        0.9921875,
+        1.0,
+        0.5625
+      ],
+      "mean": 0.8515625,
+      "sd": 0.2503659431087823,
+      "strata": [
+        {
+          "direction": "right",
+          "distance": [
+            40,
+            63
+          ],
+          "distractors": 3,
+          "accuracy": 0.8958333333333334,
+          "swapped_accuracy": 0.9036458333333334
+        },
+        {
+          "direction": "right",
+          "distance": [
+            40,
+            63
+          ],
+          "distractors": 7,
+          "accuracy": 0.8020833333333334,
+          "swapped_accuracy": 0.8177083333333334
+        },
+        {
+          "direction": "right",
+          "distance": [
+            64,
+            95
+          ],
+          "distractors": 3,
+          "accuracy": 0.9114583333333334,
+          "swapped_accuracy": 0.8776041666666666
+        },
+        {
+          "direction": "right",
+          "distance": [
+            64,
+            95
+          ],
+          "distractors": 7,
+          "accuracy": 0.8229166666666666,
+          "swapped_accuracy": 0.8307291666666666
+        },
+        {
+          "direction": "left",
+          "distance": [
+            40,
+            63
+          ],
+          "distractors": 3,
+          "accuracy": 0.8880208333333334,
+          "swapped_accuracy": 0.8802083333333334
+        },
+        {
+          "direction": "left",
+          "distance": [
+            40,
+            63
+          ],
+          "distractors": 7,
+          "accuracy": 0.7994791666666666,
+          "swapped_accuracy": 0.8359375
+        },
+        {
+          "direction": "left",
+          "distance": [
+            64,
+            95
+          ],
+          "distractors": 3,
+          "accuracy": 0.8776041666666666,
+          "swapped_accuracy": 0.8645833333333334
+        },
+        {
+          "direction": "left",
+          "distance": [
+            64,
+            95
+          ],
+          "distractors": 7,
+          "accuracy": 0.8151041666666666,
+          "swapped_accuracy": 0.8255208333333334
+        }
+      ],
+      "active_parameters": 132832,
+      "mean_steady_s": 2.3149823079999883,
+      "mean_train_wall_s": 4.699712433333313,
+      "peak_allocated": 139268096,
+      "peak_reserved": 159383552
+    },
+    {
+      "variant": "mean1",
+      "accuracy_by_seed": [
+        0.1123046875,
+        0.1201171875,
+        0.1083984375
+      ],
+      "mean": 0.11360677083333333,
+      "sd": 0.005966895436140416,
+      "strata": [
+        {
+          "direction": "right",
+          "distance": [
+            40,
+            63
+          ],
+          "distractors": 3,
+          "accuracy": 0.11197916666666667,
+          "swapped_accuracy": 0.09375
+        },
+        {
+          "direction": "right",
+          "distance": [
+            40,
+            63
+          ],
+          "distractors": 7,
+          "accuracy": 0.1015625,
+          "swapped_accuracy": 0.11458333333333333
+        },
+        {
+          "direction": "right",
+          "distance": [
+            64,
+            95
+          ],
+          "distractors": 3,
+          "accuracy": 0.11979166666666667,
+          "swapped_accuracy": 0.09375
+        },
+        {
+          "direction": "right",
+          "distance": [
+            64,
+            95
+          ],
+          "distractors": 7,
+          "accuracy": 0.109375,
+          "swapped_accuracy": 0.09375
+        },
+        {
+          "direction": "left",
+          "distance": [
+            40,
+            63
+          ],
+          "distractors": 3,
+          "accuracy": 0.15104166666666666,
+          "swapped_accuracy": 0.1015625
+        },
+        {
+          "direction": "left",
+          "distance": [
+            40,
+            63
+          ],
+          "distractors": 7,
+          "accuracy": 0.07552083333333333,
+          "swapped_accuracy": 0.09635416666666667
+        },
+        {
+          "direction": "left",
+          "distance": [
+            64,
+            95
+          ],
+          "distractors": 3,
+          "accuracy": 0.13802083333333334,
+          "swapped_accuracy": 0.1171875
+        },
+        {
+          "direction": "left",
+          "distance": [
+            64,
+            95
+          ],
+          "distractors": 7,
+          "accuracy": 0.1015625,
+          "swapped_accuracy": 0.08854166666666667
+        }
+      ],
+      "active_parameters": 132832,
+      "mean_steady_s": 2.3426101879999806,
+      "mean_train_wall_s": 6.054813026333288,
+      "peak_allocated": 151154688,
+      "peak_reserved": 195035136
+    },
+    {
+      "variant": "half2",
+      "accuracy_by_seed": [
+        0.11328125,
+        0.130859375,
+        0.0927734375
+      ],
+      "mean": 0.1123046875,
+      "sd": 0.01906173954681947,
+      "strata": [
+        {
+          "direction": "right",
+          "distance": [
+            40,
+            63
+          ],
+          "distractors": 3,
+          "accuracy": 0.11458333333333333,
+          "swapped_accuracy": 0.1328125
+        },
+        {
+          "direction": "right",
+          "distance": [
+            40,
+            63
+          ],
+          "distractors": 7,
+          "accuracy": 0.10416666666666667,
+          "swapped_accuracy": 0.10416666666666667
+        },
+        {
+          "direction": "right",
+          "distance": [
+            64,
+            95
+          ],
+          "distractors": 3,
+          "accuracy": 0.1328125,
+          "swapped_accuracy": 0.08333333333333333
+        },
+        {
+          "direction": "right",
+          "distance": [
+            64,
+            95
+          ],
+          "distractors": 7,
+          "accuracy": 0.10677083333333333,
+          "swapped_accuracy": 0.09114583333333333
+        },
+        {
+          "direction": "left",
+          "distance": [
+            40,
+            63
+          ],
+          "distractors": 3,
+          "accuracy": 0.12760416666666666,
+          "swapped_accuracy": 0.1015625
+        },
+        {
+          "direction": "left",
+          "distance": [
+            40,
+            63
+          ],
+          "distractors": 7,
+          "accuracy": 0.08072916666666667,
+          "swapped_accuracy": 0.11458333333333333
+        },
+        {
+          "direction": "left",
+          "distance": [
+            64,
+            95
+          ],
+          "distractors": 3,
+          "accuracy": 0.11979166666666667,
+          "swapped_accuracy": 0.11197916666666667
+        },
+        {
+          "direction": "left",
+          "distance": [
+            64,
+            95
+          ],
+          "distractors": 7,
+          "accuracy": 0.11197916666666667,
+          "swapped_accuracy": 0.10677083333333333
+        }
+      ],
+      "active_parameters": 132832,
+      "mean_steady_s": 2.386130421333443,
+      "mean_train_wall_s": 6.450114378000156,
+      "peak_allocated": 104449536,
+      "peak_reserved": 113246208
+    },
+    {
+      "variant": "soft2",
+      "accuracy_by_seed": [
+        0.10546875,
+        0.1171875,
+        0.0927734375
+      ],
+      "mean": 0.10514322916666667,
+      "sd": 0.012210286024421257,
+      "strata": [
+        {
+          "direction": "right",
+          "distance": [
+            40,
+            63
+          ],
+          "distractors": 3,
+          "accuracy": 0.09114583333333333,
+          "swapped_accuracy": 0.10416666666666667
+        },
+        {
+          "direction": "right",
+          "distance": [
+            40,
+            63
+          ],
+          "distractors": 7,
+          "accuracy": 0.08854166666666667,
+          "swapped_accuracy": 0.11979166666666667
+        },
+        {
+          "direction": "right",
+          "distance": [
+            64,
+            95
+          ],
+          "distractors": 3,
+          "accuracy": 0.140625,
+          "swapped_accuracy": 0.09895833333333333
+        },
+        {
+          "direction": "right",
+          "distance": [
+            64,
+            95
+          ],
+          "distractors": 7,
+          "accuracy": 0.0859375,
+          "swapped_accuracy": 0.11979166666666667
+        },
+        {
+          "direction": "left",
+          "distance": [
+            40,
+            63
+          ],
+          "distractors": 3,
+          "accuracy": 0.10677083333333333,
+          "swapped_accuracy": 0.09635416666666667
+        },
+        {
+          "direction": "left",
+          "distance": [
+            40,
+            63
+          ],
+          "distractors": 7,
+          "accuracy": 0.09375,
+          "swapped_accuracy": 0.10677083333333333
+        },
+        {
+          "direction": "left",
+          "distance": [
+            64,
+            95
+          ],
+          "distractors": 3,
+          "accuracy": 0.13802083333333334,
+          "swapped_accuracy": 0.1015625
+        },
+        {
+          "direction": "left",
+          "distance": [
+            64,
+            95
+          ],
+          "distractors": 7,
+          "accuracy": 0.09635416666666667,
+          "swapped_accuracy": 0.08333333333333333
+        }
+      ],
+      "active_parameters": 133030,
+      "mean_steady_s": 3.255062933333344,
+      "mean_train_wall_s": 8.219106469333346,
+      "peak_allocated": 157324288,
+      "peak_reserved": 197132288
+    }
+  ],
+  "comparisons": [
+    {
+      "control": "mean1",
+      "delta_by_seed": [
+        -0.0068359375,
+        -0.0029296875,
+        -0.015625
+      ],
+      "mean": -0.008463541666666666,
+      "paired_item_ci95_conditional_on_seeds": [
+        -0.019856770833333332,
+        0.0029296875
+      ]
+    },
+    {
+      "control": "half2",
+      "delta_by_seed": [
+        -0.0078125,
+        -0.013671875,
+        0.0
+      ],
+      "mean": -0.007161458333333333,
+      "paired_item_ci95_conditional_on_seeds": [
+        -0.018229166666666668,
+        0.00390625
+      ]
+    }
+  ]
+}
