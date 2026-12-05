@@ -1,0 +1,525 @@
+{
+  "fresh_train": {
+    "n": 1024,
+    "modes": {
+      "full": {
+        "compiled": {
+          "correct": 1024,
+          "accuracy": 1.0,
+          "mean_ce": 0.006163410801264035,
+          "mean_correct_label_probability": 0.9938999898149632
+        },
+        "native": {
+          "correct": 1024,
+          "accuracy": 1.0,
+          "mean_ce": 0.006164020177720886,
+          "mean_correct_label_probability": 0.9939003321924247
+        }
+      },
+      "mean1": {
+        "compiled": {
+          "correct": 113,
+          "accuracy": 0.1103515625,
+          "mean_ce": 2.6658193965558894,
+          "mean_correct_label_probability": 0.0782773208566141
+        },
+        "native": {
+          "correct": 114,
+          "accuracy": 0.111328125,
+          "mean_ce": 2.6658800955628976,
+          "mean_correct_label_probability": 0.07826694212872098
+        },
+        "exact_target": {
+          "correct": 158,
+          "accuracy": 0.154296875,
+          "mean_ce": 2.5145966082345694,
+          "mean_correct_label_probability": 0.09124850256102945
+        },
+        "exact_distractor": {
+          "correct": 103,
+          "accuracy": 0.1005859375,
+          "mean_ce": 2.7789008644176647,
+          "mean_correct_label_probability": 0.0740979756192246
+        },
+        "far95": {
+          "correct": 77,
+          "accuracy": 0.0751953125,
+          "mean_ce": 2.7475207302486524,
+          "mean_correct_label_probability": 0.07026599145319778
+        }
+      },
+      "soft2": {
+        "compiled": {
+          "correct": 101,
+          "accuracy": 0.0986328125,
+          "mean_ce": 2.723235283046961,
+          "mean_correct_label_probability": 0.07211672805260605
+        },
+        "native": {
+          "correct": 101,
+          "accuracy": 0.0986328125,
+          "mean_ce": 2.7233933127718046,
+          "mean_correct_label_probability": 0.07210824366848101
+        },
+        "exact_target": {
+          "correct": 138,
+          "accuracy": 0.134765625,
+          "mean_ce": 2.5990380152361467,
+          "mean_correct_label_probability": 0.08162073229368616
+        },
+        "exact_distractor": {
+          "correct": 85,
+          "accuracy": 0.0830078125,
+          "mean_ce": 2.776141039794311,
+          "mean_correct_label_probability": 0.06978243540879703
+        },
+        "far95": {
+          "correct": 84,
+          "accuracy": 0.08203125,
+          "mean_ce": 2.750689440057613,
+          "mean_correct_label_probability": 0.06907170356635106
+        }
+      },
+      "soft2_calibrated": {
+        "compiled": {
+          "correct": 86,
+          "accuracy": 0.083984375,
+          "mean_ce": 2.7663866670336574,
+          "mean_correct_label_probability": 0.06822972985673914
+        },
+        "native": {
+          "correct": 83,
+          "accuracy": 0.0810546875,
+          "mean_ce": 2.766540649929084,
+          "mean_correct_label_probability": 0.06821119937103504
+        },
+        "exact_target": {
+          "correct": 103,
+          "accuracy": 0.1005859375,
+          "mean_ce": 2.624319899477996,
+          "mean_correct_label_probability": 0.07776078475762915
+        },
+        "exact_distractor": {
+          "correct": 69,
+          "accuracy": 0.0673828125,
+          "mean_ce": 2.8306530870031565,
+          "mean_correct_label_probability": 0.06631517823268496
+        },
+        "far95": {
+          "correct": 78,
+          "accuracy": 0.076171875,
+          "mean_ce": 2.762994104414247,
+          "mean_correct_label_probability": 0.06825492943244171
+        }
+      },
+      "full_weights_mean1": {
+        "native": {
+          "correct": 49,
+          "accuracy": 0.0478515625,
+          "mean_ce": 5.43796476035277,
+          "mean_correct_label_probability": 0.045887949531076444
+        },
+        "exact_target": {
+          "correct": 1023,
+          "accuracy": 0.9990234375,
+          "mean_ce": 0.008323251971887657,
+          "mean_correct_label_probability": 0.9929802701590233
+        },
+        "exact_distractor": {
+          "correct": 43,
+          "accuracy": 0.0419921875,
+          "mean_ce": 5.584862802130374,
+          "mean_correct_label_probability": 0.040371846556436886
+        }
+      }
+    },
+    "paired": {
+      "soft2_calibrated/compiled minus soft2/compiled": {
+        "delta": -0.0146484375,
+        "ci95": [
+          -0.0302734375,
+          0.0009765625
+        ],
+        "gains": 26,
+        "losses": 41
+      },
+      "mean1/exact_target minus mean1/native": {
+        "delta": 0.04296875,
+        "ci95": [
+          0.0283203125,
+          0.05859375
+        ],
+        "gains": 55,
+        "losses": 11
+      },
+      "mean1/exact_target minus mean1/exact_distractor": {
+        "delta": 0.0537109375,
+        "ci95": [
+          0.037109375,
+          0.0712890625
+        ],
+        "gains": 69,
+        "losses": 14
+      },
+      "mean1/far95 minus mean1/native": {
+        "delta": -0.0361328125,
+        "ci95": [
+          -0.052734375,
+          -0.01953125
+        ],
+        "gains": 19,
+        "losses": 56
+      },
+      "soft2/exact_target minus soft2/native": {
+        "delta": 0.0361328125,
+        "ci95": [
+          0.0234375,
+          0.048828125
+        ],
+        "gains": 41,
+        "losses": 4
+      },
+      "soft2/exact_target minus soft2/exact_distractor": {
+        "delta": 0.0517578125,
+        "ci95": [
+          0.0380859375,
+          0.06640625
+        ],
+        "gains": 57,
+        "losses": 4
+      },
+      "soft2/far95 minus soft2/native": {
+        "delta": -0.0166015625,
+        "ci95": [
+          -0.0302734375,
+          -0.0029296875
+        ],
+        "gains": 16,
+        "losses": 33
+      },
+      "soft2_calibrated/exact_target minus soft2_calibrated/native": {
+        "delta": 0.01953125,
+        "ci95": [
+          0.009765625,
+          0.0302734375
+        ],
+        "gains": 25,
+        "losses": 5
+      },
+      "soft2_calibrated/exact_target minus soft2_calibrated/exact_distractor": {
+        "delta": 0.033203125,
+        "ci95": [
+          0.0205078125,
+          0.046875
+        ],
+        "gains": 41,
+        "losses": 7
+      },
+      "soft2_calibrated/far95 minus soft2_calibrated/native": {
+        "delta": -0.0048828125,
+        "ci95": [
+          -0.01171875,
+          0.001953125
+        ],
+        "gains": 4,
+        "losses": 9
+      },
+      "full_weights_mean1/exact_target minus full_weights_mean1/native": {
+        "delta": 0.951171875,
+        "ci95": [
+          0.9375,
+          0.9638671875
+        ],
+        "gains": 974,
+        "losses": 0
+      },
+      "full_weights_mean1/exact_target minus full_weights_mean1/exact_distractor": {
+        "delta": 0.95703125,
+        "ci95": [
+          0.9443359375,
+          0.96875
+        ],
+        "gains": 980,
+        "losses": 0
+      },
+      "full_weights_mean1/exact_target minus full/native": {
+        "delta": -0.0009765625,
+        "ci95": [
+          -0.0029296875,
+          0.0
+        ],
+        "gains": 0,
+        "losses": 1
+      }
+    },
+    "archive": {}
+  },
+  "pair_disjoint": {
+    "n": 1024,
+    "modes": {
+      "full": {
+        "compiled": {
+          "correct": 773,
+          "accuracy": 0.7548828125,
+          "mean_ce": 1.0619583188245088,
+          "mean_correct_label_probability": 0.706811721451281
+        },
+        "native": {
+          "correct": 772,
+          "accuracy": 0.75390625,
+          "mean_ce": 1.0610965829873749,
+          "mean_correct_label_probability": 0.7066889226646182
+        }
+      },
+      "mean1": {
+        "compiled": {
+          "correct": 82,
+          "accuracy": 0.080078125,
+          "mean_ce": 3.0235506437020376,
+          "mean_correct_label_probability": 0.07174129013614561
+        },
+        "native": {
+          "correct": 84,
+          "accuracy": 0.08203125,
+          "mean_ce": 3.0235108202323318,
+          "mean_correct_label_probability": 0.07173970475503211
+        },
+        "exact_target": {
+          "correct": 141,
+          "accuracy": 0.1376953125,
+          "mean_ce": 2.7807501608040184,
+          "mean_correct_label_probability": 0.08470217939637337
+        },
+        "exact_distractor": {
+          "correct": 91,
+          "accuracy": 0.0888671875,
+          "mean_ce": 2.9956874527269974,
+          "mean_correct_label_probability": 0.07346686310299333
+        },
+        "far95": {
+          "correct": 86,
+          "accuracy": 0.083984375,
+          "mean_ce": 2.998915560776368,
+          "mean_correct_label_probability": 0.0709647866858063
+        }
+      },
+      "soft2": {
+        "compiled": {
+          "correct": 107,
+          "accuracy": 0.1044921875,
+          "mean_ce": 3.0477567847119644,
+          "mean_correct_label_probability": 0.07219383735599649
+        },
+        "native": {
+          "correct": 107,
+          "accuracy": 0.1044921875,
+          "mean_ce": 3.049838220817037,
+          "mean_correct_label_probability": 0.07213702457369209
+        },
+        "exact_target": {
+          "correct": 138,
+          "accuracy": 0.134765625,
+          "mean_ce": 2.944823953905143,
+          "mean_correct_label_probability": 0.08057746363869
+        },
+        "exact_distractor": {
+          "correct": 108,
+          "accuracy": 0.10546875,
+          "mean_ce": 3.087635970907286,
+          "mean_correct_label_probability": 0.07243243037260072
+        },
+        "far95": {
+          "correct": 93,
+          "accuracy": 0.0908203125,
+          "mean_ce": 3.1017804433358833,
+          "mean_correct_label_probability": 0.06969381345436432
+        }
+      },
+      "soft2_calibrated": {
+        "compiled": {
+          "correct": 79,
+          "accuracy": 0.0771484375,
+          "mean_ce": 3.479409450548701,
+          "mean_correct_label_probability": 0.058459179928036065
+        },
+        "native": {
+          "correct": 80,
+          "accuracy": 0.078125,
+          "mean_ce": 3.4787921054521576,
+          "mean_correct_label_probability": 0.05849503999573358
+        },
+        "exact_target": {
+          "correct": 118,
+          "accuracy": 0.115234375,
+          "mean_ce": 3.2086716084741056,
+          "mean_correct_label_probability": 0.07025186291346586
+        },
+        "exact_distractor": {
+          "correct": 89,
+          "accuracy": 0.0869140625,
+          "mean_ce": 3.4067450130824,
+          "mean_correct_label_probability": 0.06190682915283219
+        },
+        "far95": {
+          "correct": 97,
+          "accuracy": 0.0947265625,
+          "mean_ce": 2.920971133513376,
+          "mean_correct_label_probability": 0.07135134607312921
+        }
+      },
+      "full_weights_mean1": {
+        "native": {
+          "correct": 1,
+          "accuracy": 0.0009765625,
+          "mean_ce": 7.103642284171656,
+          "mean_correct_label_probability": 0.0036117857293049838
+        },
+        "exact_target": {
+          "correct": 780,
+          "accuracy": 0.76171875,
+          "mean_ce": 1.0478560253236537,
+          "mean_correct_label_probability": 0.7111017592340261
+        },
+        "exact_distractor": {
+          "correct": 1,
+          "accuracy": 0.0009765625,
+          "mean_ce": 7.071154006407596,
+          "mean_correct_label_probability": 0.003670876605378126
+        }
+      }
+    },
+    "paired": {
+      "soft2_calibrated/compiled minus soft2/compiled": {
+        "delta": -0.02734375,
+        "ci95": [
+          -0.0439453125,
+          -0.0107421875
+        ],
+        "gains": 24,
+        "losses": 52
+      },
+      "mean1/exact_target minus mean1/native": {
+        "delta": 0.0556640625,
+        "ci95": [
+          0.0390625,
+          0.072265625
+        ],
+        "gains": 67,
+        "losses": 10
+      },
+      "mean1/exact_target minus mean1/exact_distractor": {
+        "delta": 0.048828125,
+        "ci95": [
+          0.03125,
+          0.0673828125
+        ],
+        "gains": 70,
+        "losses": 20
+      },
+      "mean1/far95 minus mean1/native": {
+        "delta": 0.001953125,
+        "ci95": [
+          -0.01171875,
+          0.015625
+        ],
+        "gains": 26,
+        "losses": 24
+      },
+      "soft2/exact_target minus soft2/native": {
+        "delta": 0.0302734375,
+        "ci95": [
+          0.017578125,
+          0.04296875
+        ],
+        "gains": 38,
+        "losses": 7
+      },
+      "soft2/exact_target minus soft2/exact_distractor": {
+        "delta": 0.029296875,
+        "ci95": [
+          0.015625,
+          0.0439453125
+        ],
+        "gains": 44,
+        "losses": 14
+      },
+      "soft2/far95 minus soft2/native": {
+        "delta": -0.013671875,
+        "ci95": [
+          -0.0263671875,
+          -0.0009765625
+        ],
+        "gains": 14,
+        "losses": 28
+      },
+      "soft2_calibrated/exact_target minus soft2_calibrated/native": {
+        "delta": 0.037109375,
+        "ci95": [
+          0.025390625,
+          0.0498046875
+        ],
+        "gains": 40,
+        "losses": 2
+      },
+      "soft2_calibrated/exact_target minus soft2_calibrated/exact_distractor": {
+        "delta": 0.0283203125,
+        "ci95": [
+          0.015625,
+          0.041015625
+        ],
+        "gains": 38,
+        "losses": 9
+      },
+      "soft2_calibrated/far95 minus soft2_calibrated/native": {
+        "delta": 0.0166015625,
+        "ci95": [
+          0.005859375,
+          0.0283203125
+        ],
+        "gains": 27,
+        "losses": 10
+      },
+      "full_weights_mean1/exact_target minus full_weights_mean1/native": {
+        "delta": 0.7607421875,
+        "ci95": [
+          0.7333984375,
+          0.787109375
+        ],
+        "gains": 779,
+        "losses": 0
+      },
+      "full_weights_mean1/exact_target minus full_weights_mean1/exact_distractor": {
+        "delta": 0.7607421875,
+        "ci95": [
+          0.7333984375,
+          0.787109375
+        ],
+        "gains": 779,
+        "losses": 0
+      },
+      "full_weights_mean1/exact_target minus full/native": {
+        "delta": 0.0078125,
+        "ci95": [
+          -0.0078125,
+          0.0234375
+        ],
+        "gains": 37,
+        "losses": 29
+      }
+    },
+    "archive": {
+      "full": {
+        "archived_accuracy": 0.7724609375,
+        "prediction_agreement": 0.78125
+      },
+      "mean1": {
+        "archived_accuracy": 0.1123046875,
+        "prediction_agreement": 0.57421875
+      },
+      "soft2": {
+        "archived_accuracy": 0.10546875,
+        "prediction_agreement": 0.65234375
+      }
+    }
+  }
+}

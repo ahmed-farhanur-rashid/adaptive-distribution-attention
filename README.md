@@ -78,3 +78,7 @@ Measurements and reproduction commands for these options are in the [revised mil
 ## Gate 2
 
 The [Gate 2 milestone](results/gate2/MILESTONE.md) reports frozen multilingual-encoder approximation on document-disjoint Bangla and English samples, followed by a three-seed bidirectional recall screen. It includes the equal-budget contiguous-half control, layer/head measurements, paired comparisons, runtime, VRAM and reproduction commands.
+
+### Seed-17 recall diagnosis
+
+A frozen full-MHA solver recovered its pair-disjoint recall when the correct distant token remained exact. Factorized soft2 still struggled on new training-distribution episodes, and regional calibration reduced retrieval accuracy in this fit. The recommendation is to shelve the current pretraining proposal. [Diagnostic milestone and reproduction commands](results/diagnostics/MILESTONE.md) · [Correction to the Gate 2 fixed-halves comparison](results/gate2/ERRATUM.md)
