@@ -81,6 +81,9 @@ def dense_visibility(layout: Layout, kind: str):
     if kind == "ada":
         far = ~near[:, ::c.block_size] & (layout.counts[:, None, :] > 0)
         far = far & (layout.docs[:, :, None] == layout.block_docs[:, None, :])
-        raw = torch.cat((raw, far.repeat_interleave(c.slots, dim=-1)), dim=-1)
+        slots = far.repeat_interleave(c.slots, dim=-1)
+        if c.compressor == "half2":
+            slots = slots & valid.reshape(valid.size(0), -1, c.block_size // 2).any(-1)[:, None]
+        raw = torch.cat((raw, slots), dim=-1)
     dummy = torch.arange(raw.size(-1), device=valid.device) == 0
     return torch.where(valid[..., None], raw, dummy)

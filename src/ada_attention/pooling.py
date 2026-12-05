@@ -11,7 +11,7 @@ class Compressor(nn.Module):
     def __init__(self, heads: int, dim: int, config: ADAConfig):
         super().__init__()
         self.config = config
-        if config.compressor != "mean1":
+        if config.compressor in ("soft2", "quadrature2"):
             self.direction = nn.Parameter(torch.randn(heads, dim))
         if config.compressor == "soft2":
             self.raw_tau = nn.Parameter(torch.full((heads,), math.log(1 / 2.5)))
@@ -32,6 +32,13 @@ class Compressor(nn.Module):
         def average(x):
             return (x * active[..., None]).sum(-2) / count
 
+        if c.compressor == "half2":
+            halves = active.unflatten(-1, (2, c.block_size // 2))
+            mass = halves.sum(-1).to(dtype).expand(-1, h, -1, -1)
+            def half_mean(x):
+                split = x.unflatten(-2, (2, c.block_size // 2))
+                return (split * halves[..., None]).sum(-2) / mass.clamp_min(1)[..., None]
+            return half_mean(keys).to(k.dtype), half_mean(values).to(v.dtype), mass
         if c.compressor == "mean1":
             return (average(keys).unsqueeze(-2).to(k.dtype), average(values).unsqueeze(-2).to(v.dtype),
                     m.expand(-1, h, -1, -1))

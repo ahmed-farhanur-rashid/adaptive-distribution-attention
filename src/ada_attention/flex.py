@@ -23,6 +23,7 @@ def prepare_mask(layout, kind):
     counts, block_docs = layout.counts, layout.block_docs
     bsz, n = valid.shape
     blocks = counts.size(1)
+    half_valid = valid.reshape(bsz, -1, c.block_size // 2).any(-1) if c.compressor == "half2" else None
     def mask(b, h, qi, ki):
         # Clamp for partial physical tiles and for both branches of torch.where.
         q = qi.clamp_max(n - 1)
@@ -37,6 +38,8 @@ def prepare_mask(layout, kind):
         if kind == "ada":
             sb = ((ki - n) // c.slots).clamp(0, blocks - 1)
             far = (counts[b, sb] > 0) & (docs[b, q] == block_docs[b, sb]) & ((qb - sb).abs() > c.radius)
+            if half_valid is not None:
+                far = far & half_valid[b, (ki - n).clamp(0, 2 * blocks - 1)]
             visible = torch.where(ki < n, visible, far)
         return torch.where(valid[b, q], visible, ki == 0)
     kv_len = n + (blocks * c.slots if kind == "ada" else 0)

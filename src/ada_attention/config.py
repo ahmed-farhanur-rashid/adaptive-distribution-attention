@@ -21,12 +21,14 @@ class ADAConfig:
     factorized_fp32: bool = False
 
     def __post_init__(self):
-        if self.compressor not in ("mean1", "soft2", "quadrature2"):
+        if self.compressor not in ("mean1", "half2", "soft2", "quadrature2"):
             raise ValueError("unknown compressor")
         if min(self.block_size, self.window, self.tile_size) < 1 or min(self.radius, self.distance_clip) < 0:
             raise ValueError("invalid attention geometry")
         if not 0 < self.assignment_eps < 0.5 or self.variance_eps <= 0:
             raise ValueError("invalid pooling epsilon")
+        if self.compressor == "half2" and self.block_size % 2:
+            raise ValueError("half2 requires an even block size")
         if self.factorized_fp32 and not self.factorized_scores:
             raise ValueError("factorized_fp32 requires factorized_scores")
         if self.adaptive_threshold and self.compressor != "soft2":
