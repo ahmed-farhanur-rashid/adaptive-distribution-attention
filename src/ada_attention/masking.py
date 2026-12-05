@@ -21,6 +21,7 @@ class Layout:
     local_count: Tensor
     far_count: Tensor
     unrestricted: bool
+    half_counts: Tensor | None = None
     masks: dict = field(default_factory=dict, repr=False)
 
 
@@ -58,8 +59,9 @@ def prepare_layout(valid: Tensor, positions: Tensor, doc_ids: Tensor, config: AD
     near = inside & (block_docs[:, indices] == block_docs[..., None])
     local = (counts[:, indices] * near).sum(-1)
     unrestricted = bool(valid.all() & (docs == docs[:, :1]).all())
+    half_counts = valid.reshape(b, -1, size // 2).sum(-1) if config.compressor == "half2" else None
     return Layout(config, n, valid, positions, docs, counts, block_docs, centers,
-                  local, total - local, unrestricted)
+                  local, total - local, unrestricted, half_counts)
 
 
 def dense_visibility(layout: Layout, kind: str):
@@ -83,7 +85,7 @@ def dense_visibility(layout: Layout, kind: str):
         far = far & (layout.docs[:, :, None] == layout.block_docs[:, None, :])
         slots = far.repeat_interleave(c.slots, dim=-1)
         if c.compressor == "half2":
-            slots = slots & valid.reshape(valid.size(0), -1, c.block_size // 2).any(-1)[:, None]
+            slots = slots & (layout.half_counts[:, None] > 0)
         raw = torch.cat((raw, slots), dim=-1)
     dummy = torch.arange(raw.size(-1), device=valid.device) == 0
     return torch.where(valid[..., None], raw, dummy)

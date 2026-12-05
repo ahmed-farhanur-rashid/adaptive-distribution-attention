@@ -23,7 +23,7 @@ def prepare_mask(layout, kind):
     counts, block_docs = layout.counts, layout.block_docs
     bsz, n = valid.shape
     blocks = counts.size(1)
-    half_valid = valid.reshape(bsz, -1, c.block_size // 2).any(-1) if c.compressor == "half2" else None
+    half_counts = layout.half_counts
     def mask(b, h, qi, ki):
         # Clamp for partial physical tiles and for both branches of torch.where.
         q = qi.clamp_max(n - 1)
@@ -38,8 +38,8 @@ def prepare_mask(layout, kind):
         if kind == "ada":
             sb = ((ki - n) // c.slots).clamp(0, blocks - 1)
             far = (counts[b, sb] > 0) & (docs[b, q] == block_docs[b, sb]) & ((qb - sb).abs() > c.radius)
-            if half_valid is not None:
-                far = far & half_valid[b, (ki - n).clamp(0, 2 * blocks - 1)]
+            if half_counts is not None:
+                far = far & (half_counts[b, (ki - n).clamp(0, 2 * blocks - 1)] > 0)
             visible = torch.where(ki < n, visible, far)
         return torch.where(valid[b, q], visible, ki == 0)
     kv_len = n + (blocks * c.slots if kind == "ada" else 0)
@@ -97,8 +97,8 @@ def flex_core(q, k, v, layout, kind="ada", compressor=None, alpha=None, far_bias
         if c.calibration and (alpha is not None or far_bias is not None):
             local, far = regional_terms(q, layout, alpha, far_bias)
             delta_region = far - local
-        logmass = torch.where(mass > 0, mass, 1.0).log() if c.slots > 1 else None
-        counts = layout.counts
+        logmass = torch.where(mass > 0, mass, 1.0).log() if c.compressor == "soft2" else None
+        counts = layout.half_counts if c.compressor == "half2" else layout.counts
         num_slots = mass.size(2)
         def mod(score, b, h, qi, ki):
             i = qi.clamp_max(n - 1)
