@@ -1,0 +1,13 @@
+...........min: relative L2 output=0.003832, worst gradient=0.004809
+.mid: relative L2 output=0.003989, worst gradient=0.009476
+.max: relative L2 output=0.003783, worst gradient=0.004959
+...x..
+=============================== warnings summary ===============================
+tests/test_compile_cuda.py: 14 warnings
+  /home/ahmed-farhanur-rashid/my-projects/adaptive-distribution-attention/.venv/lib/python3.12/site-packages/torch/jit/_script.py:365: DeprecationWarning: `torch.jit.script_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+XFAIL tests/test_score_experiments.py::test_experimental_module_cuda[True-True-False] - Native BF16 combined path misses threshold VJP gate: rel=0.1289, peak=0.1030
+18 passed, 58 deselected, 1 xfailed, 14 warnings in 123.95s (0:02:03)

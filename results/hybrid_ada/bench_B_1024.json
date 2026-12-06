@@ -1,0 +1,60 @@
+{
+  "arm": "B",
+  "n": 1024,
+  "batch": 1,
+  "specs": [
+    {
+      "mode": "max",
+      "window": 512,
+      "block_size": 64,
+      "representatives": 2,
+      "rope": true
+    },
+    {
+      "mode": "mid",
+      "window": 512,
+      "block_size": 64,
+      "representatives": 2,
+      "rope": true
+    },
+    {
+      "mode": "mid",
+      "window": 512,
+      "block_size": 64,
+      "representatives": 2,
+      "rope": true
+    }
+  ],
+  "params": 5326093,
+  "scores_per_head": [
+    1048576,
+    478696,
+    478696
+  ],
+  "mask_setup_s": 4.672847536000006,
+  "first_step_s": 20.566011298999967,
+  "dynamo_frame_compile_s_including_mask": 15.180459,
+  "rounds": [
+    {
+      "forward_ms": 1.2865919470787048,
+      "backward_ms": 1.445568025112152,
+      "step_ms": 2.8524729000025673,
+      "tokens_s": 358986.75847159786,
+      "peak_allocated": 252235264
+    },
+    {
+      "forward_ms": 1.2130560278892517,
+      "backward_ms": 1.4117920398712158,
+      "step_ms": 2.691438400000834,
+      "tokens_s": 380465.70190857153,
+      "peak_allocated": 252235264
+    },
+    {
+      "forward_ms": 1.2755199670791626,
+      "backward_ms": 1.4471359848976135,
+      "step_ms": 2.763048899998921,
+      "tokens_s": 370605.09497331,
+      "peak_allocated": 252235264
+    }
+  ]
+}

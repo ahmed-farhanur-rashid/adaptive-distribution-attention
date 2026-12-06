@@ -1,0 +1,38 @@
+{
+  "weights/A_17.pt": {
+    "sha256": "1581a7898693bbd71daf430ee1873ee242a122ca79f7361b0e1531730dab6d9d",
+    "bytes": 1636389
+  },
+  "weights/B_17.pt": {
+    "sha256": "52224d4858ac2548e2ae3db9efd3b56b28584b53a993eb13c62ee686fb798bc7",
+    "bytes": 1642261
+  },
+  "weights/B_17_matched_700.pt": {
+    "sha256": "20e7a159527be01e210c8cea0b750ec619103215bb24a4a5fcb478ef67c4e625",
+    "bytes": 547981
+  },
+  "weights/C_17.pt": {
+    "sha256": "5dc022a9f1d89504525f7bd2a627618e0a9bc36395e70e4a4e0fb1fec18cab89",
+    "bytes": 1642261
+  },
+  "weights/C_17_matched_700.pt": {
+    "sha256": "6f56b33110a890e08bc942af3a8398854605179de1623ea6e2f49de8938e9ecb",
+    "bytes": 547981
+  },
+  "weights/D_17.pt": {
+    "sha256": "834cf96f40e80e9874ba702fbe5c447f47482666fd51e18e0edaf7135fa3ea3d",
+    "bytes": 1636389
+  },
+  "weights/D_17_matched_1100.pt": {
+    "sha256": "7070c4d2834fed36e363cdfc78176684f7aa1145000f61bb8efc1ccc7efef298",
+    "bytes": 546117
+  },
+  "weights/E_17.pt": {
+    "sha256": "aee613a486d9e9ecaa2ee6bb1e9bfd5d1cf7dcbc8b64cf388b94624c358d1e66",
+    "bytes": 1636389
+  },
+  "weights/E_17_matched_1100.pt": {
+    "sha256": "13e44b010d93e13a46bf518e6991ac942b63b2ebfcddb100c0e5caca3c17d383",
+    "bytes": 546117
+  }
+}

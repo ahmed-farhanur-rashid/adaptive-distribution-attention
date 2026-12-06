@@ -1,0 +1,47 @@
+{
+  "measured_implementation_commit": "c16d32c7c396ff21839372f4f79eab04355d20d0",
+  "files": {
+    "src/ada_attention/__init__.py": "5947eed2e5027ef09dbe82a3bf900a9e9ca9e79c3d3664101327f8fba33a7609",
+    "src/ada_attention/attention.py": "f45043731e33c593a8d66af6cb46a150719d1858f00cb235bacebc635dfeb440",
+    "src/ada_attention/config.py": "5d1c2998355b95fa157677ab735bfeab0ef1cc09faa0d991d874d7d89de59d62",
+    "src/ada_attention/flex.py": "edcdc02b1145d1d909aca2cc80af5ed7b5e11aa161139baa5063bc27ba2fe32f",
+    "src/ada_attention/masking.py": "a099394c7bda4445948b55209aa2762b18eb3a879a810916bb3c6cf8141a125b",
+    "src/ada_attention/multires.py": "358bb6f29b468b8ebb84cfd1b34af7928ca3189a5f5bf8689efd67ce633d3b96",
+    "src/ada_attention/pooling.py": "2f56b7951f381e6f90b14a378479aba31084bc5515f0ce4d516e58598d355517",
+    "src/ada_attention/position.py": "8341bef5a6651f44ffb0215851eb96aa39b282bdfe8a942d9cf2f2f46eb6f974",
+    "src/ada_attention/reference.py": "01ecbb96784521691eea11578692a13d95857ea8986b3b113ed8a5be20992001",
+    "benchmarks/hybrid_ada.py": "2b1378a99718bdfd6381021e18afdc1fa280e952117308b357a6120687553700",
+    "benchmarks/hybrid_recall.py": "adcca527cb83e8147d7f8a8facfc018da4a096cdfcfdcbf6652dd870302f77ec",
+    "benchmarks/bench_attention.py": "d145d4c8b7a133b90b81864a3fd8eae31ceb3f18e115679698ab9f3abdc4c048",
+    "benchmarks/gate2_recall.py": "183ddacac48a994e08df341d55ca52fd9a0f5cdf256b70a06fb596dcce771006",
+    "benchmarks/diagnose_recall.py": "b01e62b4ffd79ea3474855430eae21a82e7bde402ce6d4af50140a007c1b5821",
+    "tests/test_multires.py": "5b08d15e889abcfc72edd72f4d18ef17d053bee66d46320f9362059c122d593e",
+    "scripts/bench_hybrid.sh": "028ba258b87ad38d09cf1db64748dbdd9eff3fbd3ee06b6114a68c7e106cf2cd"
+  },
+  "analysis_and_literal_evaluation": {
+    "benchmarks/hybrid_literal.py": "2f58a8eb156025ae1bc821c1beb8fab6a73f16c5d3121ef6f1051cf5f4142ba9",
+    "benchmarks/hybrid_summary.py": "5d7ddebac4e448736bb3ad5a70cb021e255d20e6e574456f73df92618e091699"
+  },
+  "archived_pair_disjoint_cases_sha256": "f4d7611881ab328906bb522f93815f1c204e4c2981143bebddb76b87df0a0ee1",
+  "final_files": {
+    "benchmarks/bench_attention.py": "d145d4c8b7a133b90b81864a3fd8eae31ceb3f18e115679698ab9f3abdc4c048",
+    "benchmarks/diagnose_recall.py": "b01e62b4ffd79ea3474855430eae21a82e7bde402ce6d4af50140a007c1b5821",
+    "benchmarks/gate2_recall.py": "183ddacac48a994e08df341d55ca52fd9a0f5cdf256b70a06fb596dcce771006",
+    "benchmarks/hybrid_ada.py": "34be961662d657332eeb43453d50482390980700914449a1ab990e7d4f76ef5b",
+    "benchmarks/hybrid_literal.py": "f65950d3b9af18c6e2f9d0cd67831d1bdf519a50298bfe5c7cee667c480e2123",
+    "benchmarks/hybrid_recall.py": "99216a1824e2648105a8726c9571a42fb88bca312bed6379f7f552b62055d457",
+    "benchmarks/hybrid_summary.py": "2df1a970b44a7805c80e6fd0e0e08a48631fe587affa6a7c664792f71da4cd38",
+    "scripts/bench_hybrid.sh": "028ba258b87ad38d09cf1db64748dbdd9eff3fbd3ee06b6114a68c7e106cf2cd",
+    "src/ada_attention/__init__.py": "5947eed2e5027ef09dbe82a3bf900a9e9ca9e79c3d3664101327f8fba33a7609",
+    "src/ada_attention/attention.py": "f45043731e33c593a8d66af6cb46a150719d1858f00cb235bacebc635dfeb440",
+    "src/ada_attention/config.py": "5d1c2998355b95fa157677ab735bfeab0ef1cc09faa0d991d874d7d89de59d62",
+    "src/ada_attention/flex.py": "edcdc02b1145d1d909aca2cc80af5ed7b5e11aa161139baa5063bc27ba2fe32f",
+    "src/ada_attention/masking.py": "a099394c7bda4445948b55209aa2762b18eb3a879a810916bb3c6cf8141a125b",
+    "src/ada_attention/multires.py": "1e214e50f094ff8392f3afbbcb10c6212ad70df2c948c7ddc385d2e4b0f7ea0b",
+    "src/ada_attention/pooling.py": "2f56b7951f381e6f90b14a378479aba31084bc5515f0ce4d516e58598d355517",
+    "src/ada_attention/position.py": "8341bef5a6651f44ffb0215851eb96aa39b282bdfe8a942d9cf2f2f46eb6f974",
+    "src/ada_attention/reference.py": "01ecbb96784521691eea11578692a13d95857ea8986b3b113ed8a5be20992001",
+    "tests/test_multires.py": "ab85ad571ebd9589604c93c6d87e33e48c73785248587f83dea94d2b7449d682"
+  },
+  "formatting_note": "Formatting after measurement preserved the Python AST of every formatted source. Measured file hashes above identify the exact training and benchmark snapshot."
+}
