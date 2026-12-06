@@ -82,3 +82,18 @@ The [Gate 2 milestone](results/gate2/MILESTONE.md) reports frozen multilingual-e
 ### Seed-17 recall diagnosis
 
 A frozen full-MHA solver recovered its pair-disjoint recall when the correct distant token remained exact. Factorized soft2 still struggled on new training-distribution episodes, and regional calibration reduced retrieval accuracy in this fit. The recommendation is to shelve the current pretraining proposal. [Diagnostic milestone and reproduction commands](results/diagnostics/MILESTONE.md) · [Correction to the Gate 2 fixed-halves comparison](results/gate2/ERRATUM.md)
+
+## Static multi-resolution attention
+
+Specify the total centered window independently of the compression block size. Mid uses the existing soft2 for two representatives or mean1 for one. Min uses exact SWA and Max exact bidirectional MHA. Both endpoints bypass the compressor. Packed documents follow the repository's block-aligned layout convention. Keep one spec per layer and build layouts outside the compiled forward pass.
+
+```python
+from ada_attention import LayerSpec, MultiResolutionAttention, layer_layout
+
+spec = LayerSpec("mid", window=512, block_size=64, representatives=2, rope=True)
+attention = MultiResolutionAttention(384, 6, spec, backend="flex").cuda()
+layout = layer_layout(spec, valid, positions, doc_ids)
+output = torch.compile(attention, fullgraph=True, dynamic=False)(hidden, layout)
+```
+
+[Hybrid A–E screening results and reproduction commands](results/hybrid_ada/MILESTONE.md)

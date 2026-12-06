@@ -19,6 +19,20 @@ class Compressor(nn.Module):
         if config.adaptive_threshold:
             self.raw_threshold = nn.Parameter(torch.zeros(heads))
 
+    def soft_weights(self, z, var, active):
+        """Complementary memberships from centered, unrotated block projections."""
+        c = self.config
+        dtype = z.dtype
+        if c.standardize:
+            z = z * torch.rsqrt(var + c.variance_eps)
+        tau = 0.5 + 3.5 * self.raw_tau.to(dtype).sigmoid()
+        if c.adaptive_threshold:
+            threshold = 4.0 * self.raw_threshold.to(dtype).tanh()
+            z = z - threshold[None, :, None, None]
+        a = c.assignment_eps + (1 - 2 * c.assignment_eps) * (tau[None, :, None, None] * z).sigmoid()
+        weights = torch.stack((a, 1 - a), -2) * active.unsqueeze(-2)
+        return weights
+
     def forward(self, k: Tensor, v: Tensor, valid: Tensor):
         c = self.config
         b, h, n, d = k.shape
@@ -46,14 +60,7 @@ class Compressor(nn.Module):
         z = z - (z * active).sum(-1, keepdim=True) / count
         var = (z.square() * active).sum(-1, keepdim=True) / count
         if c.compressor == "soft2":
-            if c.standardize:
-                z = z * torch.rsqrt(var + c.variance_eps)
-            tau = 0.5 + 3.5 * self.raw_tau.to(dtype).sigmoid()
-            if c.adaptive_threshold:
-                threshold = 4.0 * self.raw_threshold.to(dtype).tanh()
-                z = z - threshold[None, :, None, None]
-            a = c.assignment_eps + (1 - 2 * c.assignment_eps) * (tau[None, :, None, None] * z).sigmoid()
-            weights = torch.stack((a, 1 - a), -2) * active.unsqueeze(-2)
+            weights = self.soft_weights(z, var, active)
             masses = weights.sum(-1)
             norm = weights / torch.where(masses > 0, masses, 1)[..., None]
             # Elementwise reductions preserve FP32 accumulation under autocast.
